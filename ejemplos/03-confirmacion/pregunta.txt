@@ -1,0 +1,20 @@
+Pregunta de práctica para un debate.
+
+DEFINICIONES
+P es una función de probabilidad sobre un conjunto finito de posibilidades y P(E) > 0.
+Una evidencia E CONFIRMA una hipótesis H cuando P(H | E) > P(H).
+E DESCONFIRMA H cuando P(H | E) < P(H).
+
+PREGUNTA
+Si E confirma H, y H implica lógicamente H*, ¿se sigue que E confirma H*?
+
+QUÉ CUENTA COMO RESPUESTA
+Una demostración general, o un contraejemplo con todas las probabilidades escritas
+de modo que se puedan comprobar a mano. Si hay contraejemplo, digan además si E
+puede llegar a desconfirmar H*, y den una condición adicional bajo la cual la
+conclusión sí se sigue.
+
+QUÉ NO CUENTA
+Apelar a la autoridad de un autor, o cambiar la definición de confirmación.
+
+Respondan en español. No fuercen un acuerdo.

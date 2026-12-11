@@ -1,0 +1,22 @@
+Teoría de la decisión. Versión simplificada para un taller.
+
+MARCO
+Dos estados del mundo (llueve, no llueve) y finitos premios ordenados de peor a
+mejor. Un acto asigna un premio a cada estado.
+
+SUPUESTOS SOBRE LA PREFERENCIA
+Es un orden completo y transitivo sobre todos los actos. Cumple dominancia, el
+principio de la cosa segura y los postulados P1 a P5 de Savage. No se supone P6.
+
+PREGUNTA
+¿Se sigue que existen una probabilidad p de que llueva y una función de utilidad
+sobre los premios, la misma en ambos estados, tales que el agente prefiere un
+acto a otro exactamente cuando tiene mayor utilidad esperada?
+
+QUÉ CUENTA COMO RESPUESTA
+Una demostración, o un contraejemplo con una regla explícita para ordenar los
+actos y una prueba de que NINGÚN par de probabilidad y utilidad lo representa,
+incluidas las probabilidades irracionales. Una búsqueda numérica no es una prueba.
+Si hay contraejemplo, busquen el menor número de premios que puedan.
+
+Respondan en español. No fuercen un acuerdo.

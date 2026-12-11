@@ -1,0 +1,1074 @@
+% Diapositivas del taller "Debates entre IAs para hacer filosofía".
+% Compila con pdfLaTeX (en Overleaf no hay que cambiar nada).
+%
+% ORDEN DE LA CHARLA
+%   1. Apertura: bienvenida, gracias a Branden y tres casos
+%   2. Lo mínimo sobre modelos de lenguaje
+%   3. Debates entre modelos y la skill Consensus
+%   4. Preguntar, revisar y practicar
+%   5. Un ejemplo de mi trabajo
+%   6. Lecciones y Deep Drafter
+%   7. Cuidados y cierre
+%   Al final: diapositivas de respaldo (no cuentan en la numeración)
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[import,main]{spanish}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,decorations.pathreplacing}
+\usepackage{listings}
+\usepackage{qrcode}
+\usepackage{appendixnumberbeamer}
+\usepackage{csquotes}
+% La bibliografía está en referencias.bib
+\usepackage[backend=biber,style=authoryear,dashed=false,maxbibnames=6]{biblatex}
+\addbibresource{referencias.bib}
+\renewcommand*{\bibfont}{\scriptsize}
+\renewcommand*{\multicitedelim}{\addcomma\space}
+\setbeamertemplate{bibliography item}{}
+% Sin letras a, b, c junto al año
+\AtEveryBibitem{\clearfield{extradate}}
+\AtEveryCitekey{\clearfield{extradate}}
+
+\newcommand{\repourl}{https://github.com/Joselu14/Debates\_Filosofia\_LLMs}
+\newcommand{\repocorto}{github.com/Joselu14/Debates\_Filosofia\_LLMs}
+
+% ---- Datos que van solo en tu copia. Si existe notas-locales.tex, se carga.
+\newif\ifversionlocal
+\newcommand{\datolocalbranden}{}
+\InputIfFileExists{notas-locales.tex}{}{}
+
+% ---- Aspecto
+\definecolor{tinta}{HTML}{1B2036}
+\definecolor{carmin}{HTML}{A3173F}
+\definecolor{indigo}{HTML}{2D3F8F}
+\definecolor{niebla}{HTML}{EDEFEA}
+
+\setbeamercolor{normal text}{fg=tinta,bg=white}
+\setbeamercolor{structure}{fg=carmin}
+\setbeamercolor{frametitle}{fg=tinta}
+\setbeamercolor{title}{fg=tinta}
+\setbeamercolor{block title}{fg=white,bg=tinta}
+\setbeamercolor{block body}{bg=niebla}
+\setbeamercolor{block title alerted}{fg=white,bg=carmin}
+\setbeamercolor{block body alerted}{bg=niebla}
+\setbeamercolor{alerted text}{fg=carmin}
+\setbeamercolor{bibliography entry author}{fg=tinta}
+\setbeamercolor{bibliography entry title}{fg=tinta}
+\setbeamercolor{bibliography entry location}{fg=tinta}
+\setbeamercolor{bibliography entry note}{fg=tinta}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\small\textbullet}
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{frametitle}{%
+  \vskip 3.5mm
+  \usebeamerfont{frametitle}\insertframetitle\par
+  \vskip 0.8mm
+  {\color{carmin}\rule{14mm}{1.2pt}}}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hskip 6mm
+    {\tiny\color{tinta!55}Debates entre IAs para hacer filosofía}\hfill
+    {\tiny\color{tinta!55}\insertframenumber/\inserttotalframenumber}\hskip 6mm}%
+  \vskip 2mm}
+\hypersetup{colorlinks=true,urlcolor=indigo,linkcolor=tinta,citecolor=indigo}
+
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{niebla},
+  frame=none,columns=fullflexible,keepspaces=true,showstringspaces=false,
+  xleftmargin=2mm,xrightmargin=2mm,aboveskip=1mm,belowskip=1mm,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+
+% Dibujo de una "escalera" de premios
+\newcommand{\escalera}[3]{%
+  \begin{tikzpicture}[r/.style={draw=tinta,rounded corners=2pt,minimum width=18mm,minimum height=7mm,font=\small}]
+    \node[r] (a) at (0,0) {#1};
+    \node[r] (b) at (0,1.65) {#2};
+    \node[r] (c) at (0,3.3) {#3};
+    \draw[-{Stealth},line width=1.2pt,indigo] (a) -- node[right,font=\scriptsize] {escalón 1} (b);
+    \draw[-{Stealth},line width=1.2pt,carmin] (b) -- node[right,font=\scriptsize] {escalón 2} (c);
+    \draw[decorate,decoration={brace,amplitude=5pt},thick,tinta] (-1.15,-0.3) -- (-1.15,3.6)
+      node[midway,xshift=-11pt,rotate=90,font=\scriptsize] {la escalera entera};
+  \end{tikzpicture}}
+% Línea de fuente al pie de una diapositiva
+\newcommand{\fuente}[1]{\vfill{\scriptsize\color{tinta!65}#1\par}}
+\newcommand{\nash}{Basado en J.~A.~Nash, \emph{AI Research Training}, MAD Lab, Duke University (2026).}
+
+\title{Debates entre IAs para hacer filosofía}
+\subtitle{Modelos de lenguaje para investigar: Consensus, Deep Drafter y lo que aprendimos equivocándonos}
+\author{Joselu Cabrera Guillermo}
+\institute{Departamento de Filosofía, Duke University}
+\date{12 de diciembre de 2026}
+
+\begin{document}
+
+% ===============================================================
+% 1. APERTURA
+% ===============================================================
+\begin{frame}[plain]
+  \vfill
+  {\usebeamerfont{title}\LARGE\bfseries Debates entre IAs para hacer filosofía\par}
+  \vskip 2mm
+  {\large Consensus, Deep Drafter y lo que aprendimos equivocándonos\par}
+  \vskip 3mm
+  {\color{carmin}\rule{22mm}{1.5pt}}
+  \vskip 5mm
+  Joselu Cabrera Guillermo\\
+  {\small Departamento de Filosofía, Duke University\\ 12 de diciembre de 2026}
+  \vfill
+  \begin{columns}[c]
+    \column{0.72\textwidth}
+    {\small Material para descargar:\\ \href{\repourl}{\texttt{\repocorto}}}\\[1mm]
+    {\scriptsize Preparado con Claude (Anthropic). La declaración completa está al final.}
+    \column{0.2\textwidth}
+    \raggedleft\qrcode[height=17mm]{\repourl}
+  \end{columns}
+  \vskip 4mm
+\end{frame}
+
+\begin{frame}{¡Qué bueno que estén aquí!}
+  Esta charla es para quien hace filosofía y siente curiosidad, o desconfianza, por estas herramientas. Las dos cosas son bienvenidas.
+  \vskip 5mm
+  \begin{itemize}
+    \item \textbf{Da igual su área:} epistemología, lenguaje, mente, idealismo alemán o cualquier otra.
+    \item \textbf{No hace falta saber programar} ni lógica formal. Basta con haber conversado alguna vez con un chatbot, y si no, tampoco pasa nada.
+    \item \textbf{Interrumpan cuando quieran.} Ninguna pregunta es demasiado básica.
+    \item \textbf{No hace falta copiar nada.} Todo está en el material para descargar.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Antes que nada: gracias, Branden}
+  % La foto es el archivo foto-branden.jpg, junto a este .tex
+  \newcommand{\textobranden}{%
+    Lo que voy a explicarles me lo enseñó \textbf{Branden Fitelson} (Northeastern University). Él me anima a «esparcir la palabra», como dice.
+    \vskip 2mm
+    \begin{itemize}
+      \item Lleva décadas en \textbf{razonamiento automatizado}: computadoras que buscan y comprueban demostraciones. Desde mucho antes de los modelos de lenguaje.
+      \item Dirigió la tesis de \textbf{Ben Levinstein}, filósofo que hoy investiga en Anthropic.
+      \datolocalbranden
+      \item La skill Consensus, que veremos hoy, es suya.
+    \end{itemize}
+    \vskip 1mm
+    {\small Su Substack, \emph{Logical Excursions}: \href{https://fitelson.substack.com/}{\texttt{fitelson.substack.com}}}}
+  \IfFileExists{foto-branden.jpg}{%
+    \begin{columns}[c]
+      \column{0.68\textwidth}\footnotesize\textobranden
+      \column{0.28\textwidth}
+      \centering\includegraphics[width=\linewidth,height=55mm,keepaspectratio]{foto-branden.jpg}\\[1mm]
+      {\scriptsize Branden Fitelson}
+    \end{columns}}{\textobranden}
+\end{frame}
+
+\begin{frame}{¿Hasta dónde pueden llegar estas herramientas?}
+  Antes de explicar nada, quiero mostrarles tres cosas que ya se hicieron.
+  La idea es la siguiente: con buenos modelos, un buen manejo del contexto y buenos debates, se puede hacer trabajo que de verdad cuenta para la investigación.
+  \vskip 5mm
+  \begin{columns}[T,onlytextwidth]
+    \column{0.31\textwidth}
+    \begin{block}{Metafísica}
+      Una teoría filosófica comprobada paso a paso por una computadora.
+    \end{block}
+    \column{0.31\textwidth}
+    \begin{block}{Causalidad}
+      Una herramienta web que responde preguntas sobre causas.
+    \end{block}
+    \column{0.31\textwidth}
+    \begin{block}{Una publicación}
+      Un artículo escrito con IA en una revista de primer nivel.
+    \end{block}
+  \end{columns}
+  \vskip 5mm
+  No necesitan entender los detalles de ninguno. Después vamos paso a paso.
+\end{frame}
+
+\begin{frame}{Primer caso: una metafísica comprobada paso a paso}
+  Andrew Bacon y Cian Dorr desarrollaron una lógica para hacer metafísica.
+  Permite tratar, por ejemplo, esta pregunta: \emph{¿cuándo dos oraciones dicen lo mismo?}
+  Según su \emph{Clasicismo}, si se puede demostrar que dos afirmaciones son equivalentes, expresan una misma proposición.
+  Así, «llueve» y «no es cierto que no llueve» dirían lo mismo. Es una tesis discutida, y por eso importa saber qué se sigue de ella.
+  \vskip 3mm
+  \begin{itemize}
+    \item Fitelson está traduciendo esa lógica a \textbf{Isabelle}, un programa que no deja pasar ningún paso sin justificar. Lo hace con ayuda de Claude y de Codex.
+    \item Los debates entre modelos sirvieron para \textbf{auditar} una parte: ¿lo que está escrito en el programa dice lo mismo que los textos originales?
+    \item El trabajo \textbf{no está terminado}, y está abierto a quien quiera colaborar.
+  \end{itemize}
+  \fuente{\href{https://github.com/fitelson/hom-isabelle}{\texttt{github.com/fitelson/hom-isabelle}}. La formalización es de Fitelson, no de Bacon y Dorr.}
+\end{frame}
+
+\begin{frame}{Segundo caso: preguntas sobre causas}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.68\textwidth}
+    \small
+    Imaginen que alguien dice: «quienes van al hospital mueren más que quienes se quedan en casa». ¿Los hospitales matan? No necesariamente: quienes van ya estaban más enfermos.
+    \vskip 2mm
+    \textbf{Observar} que algo ocurre no es lo mismo que \textbf{hacer} que ocurra. Judea Pearl desarrolló un cálculo, el \emph{cálculo do}, para no confundir ambas cosas.
+    \vskip 3mm
+    \textbf{DoSAT}, de Fitelson, lo vuelve una herramienta: escriben sus supuestos sobre causas y probabilidades, y responde si la conclusión se sigue. Si no se sigue, muestra un contraejemplo.
+    \vskip 2mm
+    Se construyó con Claude y Codex, usando debates como control de calidad.
+    \column{0.26\textwidth}
+    \centering
+    \qrcode[height=32mm]{https://fitelson.org/DoSAT/}\\[2mm]
+    {\small ¡Pruébenla!\\ \href{https://fitelson.org/DoSAT/}{\texttt{fitelson.org/DoSAT}}}
+  \end{columns}
+  \fuente{Parte de PrSAT, una herramienta anterior de Fitelson. Admite hasta ocho variables de sí o no y, en casos difíciles, el cálculo puede no terminar. \href{https://github.com/fitelson/DoSAT}{\texttt{github.com/fitelson/DoSAT}}}
+\end{frame}
+
+\begin{frame}{Tercer caso: un artículo en una revista de primer nivel}
+  En 2026, \emph{Philosophy \& Public Affairs} publicó «Epistocracy and the Commitment Problem», de Simon Goldstein.
+  \vskip 3mm
+  \begin{itemize}
+    \item \textbf{Claude} escribió casi toda la prosa.
+    \item Goldstein dirigió como un asesor de tesis muy exigente: puso la tesis, planteó objeciones y tomó las decisiones.
+    \item Pasó tres rondas de revisión con dos árbitros anónimos, con el uso de IA declarado.
+  \end{itemize}
+  \vskip 3mm
+  \begin{alertblock}{Noten lo que vino después}
+    La revista decidió no aceptar más textos escritos sustancialmente por IA. Volveremos a esto: saber usar estas herramientas incluye saber cuándo \emph{no} usarlas.
+  \end{alertblock}
+  \fuente{\href{https://philpapers.org/rec/GOLEAT-14}{\texttt{philpapers.org/rec/GOLEAT-14}}. Ver también \emph{Daily Nous}, \href{https://dailynous.com/2026/08/13/philosophy-journal-publishes-largely-ai-authored-article-on-purpose-guest-post/}{13} y \href{https://dailynous.com/2026/08/24/after-experiment-journal-decides-to-prohibit-ai-authored-content/}{24 de agosto de 2026}.}
+\end{frame}
+
+\begin{frame}{Qué vamos a hacer}
+  Mi propósito es que salgan sabiendo hacer una cosa concreta: poner a dos modelos a discutir un argumento de \emph{su} tema, y revisar lo que sale.
+  \vskip 4mm
+  \begin{enumerate}
+    \item Empiezo por lo mínimo sobre modelos de lenguaje.
+    \item Luego, por qué ponerlos a debatir y cómo hacerlo, con y sin instalar nada.
+    \item \textbf{Practicamos} con preguntas de epistemología, lenguaje, mente o idealismo alemán.
+    \item Les muestro hasta dónde he llegado yo con un problema de mi área.
+    \item Termino con lo que aprendimos, Deep Drafter y los cuidados.
+  \end{enumerate}
+  \vskip 3mm
+  Vamos de a pocos, y paramos para preguntas cuando haga falta.
+\end{frame}
+
+% ===============================================================
+% 2. LO MÍNIMO SOBRE MODELOS DE LENGUAJE
+% ===============================================================
+\begin{frame}{¿Qué es un modelo de lenguaje?}
+  \small
+  La idea es la siguiente. Es un programa entrenado con muchísimo texto para \textbf{continuar un texto} de manera probable. Después se lo ajusta para que converse y siga instrucciones.
+  \vskip 3mm
+  \begin{block}{Ilustrémoslo}
+    «Pienso, luego \underline{\hspace{16mm}}». Lo probable es que siga «existo».
+    Con mucho más entrenamiento y contexto, la continuación de una pregunta puede ser un argumento entero.
+  \end{block}
+  \vskip 3mm
+  Noten dos consecuencias:
+  \begin{itemize}
+    \item No copia respuestas de una lista de verdades: las compone cada vez. La misma pregunta puede recibir respuestas distintas.
+    \item Suena igual de seguro cuando acierta que cuando inventa.
+  \end{itemize}
+  \vskip 2mm
+  Algunos, además, pueden buscar en la web, leer archivos o ejecutar programas, si se les permite.
+\end{frame}
+
+\begin{frame}{Tres fallas que conviene conocer}
+  \begin{description}[Falsa claridad\quad]
+    \item[Invención] Citas, páginas o libros que no existen.
+    \item[Complacencia] Tiende a darles la razón. Pregunten «¿verdad que Hume sostiene tal cosa?» y miren con qué facilidad asiente.
+    \item[Falsa claridad] Una prosa impecable con un paso inválido en medio.
+  \end{description}
+  \vskip 6mm
+  Ninguna desaparece con solo pedirle que tenga cuidado.
+  \vskip 3mm
+  \begin{center}\large \alert{Por eso, lo que aprendemos a hacer hoy es a revisar.}\end{center}
+\end{frame}
+
+\begin{frame}{Claude y Codex: modelo, chatbot y agente}
+  \small
+  Hoy nos fijamos en dos empresas. En cada una hay tres cosas que se suelen confundir.
+  \vskip 2mm
+  \begin{center}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+     & \textbf{Anthropic} & \textbf{OpenAI}\\
+    \midrule
+    El \textbf{modelo}, que genera el texto & Claude & GPT\\
+    El \textbf{chatbot}, para conversar & Claude & ChatGPT\\
+    El \textbf{agente}, que trabaja con sus archivos & Claude Code & Codex\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vskip 2mm
+  \begin{itemize}
+    \item Un agente puede abrir archivos y ejecutar programas en su computadora, \textbf{con los permisos que le den}.
+    \item Se usan desde una aplicación de escritorio o desde la \textbf{terminal}, una ventana donde se dan órdenes escribiéndolas.
+    \item Hoy, Claude Code pide un plan de pago. Codex viene incluido en los planes de ChatGPT, con límites según el plan.
+  \end{itemize}
+  \fuente{Planes y nombres comprobados en diciembre de 2026. Cambian rápido.}
+\end{frame}
+
+\begin{frame}{El contexto: lo que el modelo tiene a la vista}
+  El modelo responde a partir de su entrenamiento \emph{y} de lo que tiene delante. Eso último es el \textbf{contexto}: su pregunta, los archivos adjuntos y la conversación.
+  \vskip 3mm
+  \begin{columns}[T,onlytextwidth]
+    \column{0.45\textwidth}
+    \begin{alertblock}{Con poco contexto}
+      «¿Qué es la intencionalidad?»
+    \end{alertblock}
+    \column{0.51\textwidth}
+    \begin{block}{Con contexto}
+      «Según el pasaje de Brentano que adjunto, ¿qué es la intencionalidad? Cita la línea en que te apoyas.»
+    \end{block}
+  \end{columns}
+  \vskip 3mm
+  También pueden darle contexto que dure:
+  \begin{itemize}
+    \item \textbf{Instrucciones personalizadas:} cómo quieren que les responda.
+    \item \textbf{Memoria:} que recuerde su área, intereses y preferencias. Lean de vez en cuando qué recuerda.
+  \end{itemize}
+  \fuente{\nash}
+\end{frame}
+
+\begin{frame}{Cómo pedir: la receta PREP}
+  \begin{center}
+  \small
+  \begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{66mm}@{}}
+    \toprule
+     & \textbf{Qué decir} & \textbf{Por ejemplo}\\
+    \midrule
+    \textbf{P}ersona & Quién debe ser la IA & «Eres una lectora atenta de filosofía de la mente.»\\[1mm]
+    \textbf{R}ol & Cuál es la tarea & «Reconstruye el argumento del texto adjunto.»\\[1mm]
+    \textbf{E}xplícito & Contexto, prioridades y tono & «Separa lo que dice el autor de lo que tú reconstruyes.»\\[1mm]
+    \textbf{P}arámetros & Extensión, formato, exclusiones & «Una página, premisas numeradas, ninguna cita que no esté en el texto.»\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vskip 1mm
+  No es una fórmula mágica. Es una lista para no olvidar lo que un colega necesitaría saber.
+  \fuente{\nash}
+\end{frame}
+
+\begin{frame}{Pidan evidencia que puedan revisar}
+  \begin{itemize}
+    \item «Busca en los textos originales o en sitios oficiales.»
+    \item «Copia el pasaje exacto, con página o enlace.»
+    \item «Di en qué fecha lo consultaste.»
+  \end{itemize}
+  \vskip 3mm
+  \textbf{Y después, abran la fuente.}
+  \vskip 3mm
+  \begin{block}{Un caso de Jessica Nash}
+    Pidió una tabla con los límites de palabras de varias revistas, usando solo sitios oficiales. Para \emph{Ethics}, la respuesta dio el límite de los artículos originales y no mencionó las discusiones.
+    ¿Error de la IA o de la pregunta?
+  \end{block}
+  \fuente{\nash}
+\end{frame}
+
+\begin{frame}{Skills: una manera de trabajar que se puede repetir}
+  \small
+  Una \textbf{skill} es un paquete de instrucciones, material de referencia y, a veces, programas, para que un agente siga el mismo procedimiento cada vez. Existen para Claude y para Codex.
+  \vskip 4mm
+  \begin{center}
+  \begin{tikzpicture}[
+      caja/.style={draw=tinta,rounded corners=2pt,align=center,minimum height=9mm,minimum width=23mm,font=\small},
+      f/.style={-{Stealth},thick,draw=tinta}]
+    \node[caja] (i) {Instrucciones};
+    \node[caja,below=2mm of i] (r) {Material};
+    \node[caja,below=2mm of r] (p) {Programas};
+    \node[caja,right=11mm of r,fill=carmin,text=white,draw=carmin] (s) {Skill};
+    \node[caja,right=8mm of s] (a) {Agente};
+    \node[caja,right=8mm of a] (t) {Su tarea};
+    \draw[f] (i.east) -- (s);
+    \draw[f] (r.east) -- (s);
+    \draw[f] (p.east) -- (s);
+    \draw[f] (s) -- (a);
+    \draw[f] (a) -- (t);
+  \end{tikzpicture}
+  \end{center}
+  \vskip 3mm
+  Noten que esto es justo lo que viene: \textbf{Consensus} es una skill para organizar un debate.
+  \fuente{\nash}
+\end{frame}
+
+% ===============================================================
+% 3. DEBATES ENTRE MODELOS
+% ===============================================================
+\begin{frame}{¿Por qué poner a debatir a dos modelos?}
+  Pensemos en lo que le pedimos a un buen interlocutor:
+  \vskip 2mm
+  \begin{enumerate}
+    \item[(A)] que busque el error en lugar de darnos la razón,
+    \item[(B)] que deje un rastro que podamos revisar,
+    \item[(C)] que sepa detenerse y decir que algo queda abierto.
+  \end{enumerate}
+  \vskip 3mm
+  Una consulta suelta no garantiza ninguna de las tres.
+  \vskip 3mm
+  \begin{block}{La idea}
+    Pedirle a \emph{otro} modelo que busque el error, con reglas claras, y revisar nosotros lo que quede en pie.
+  \end{block}
+\end{frame}
+
+\begin{frame}{El método en un dibujo}
+  Se parece a pedirle a un colega que lea un borrador.
+  \begin{center}
+  \begin{tikzpicture}[
+      caja/.style={draw=tinta,rounded corners=2pt,align=center,minimum height=11mm,minimum width=24mm,font=\small},
+      f/.style={-{Stealth},thick,draw=tinta}]
+    \node[caja] (q) {Ustedes escriben\\la pregunta};
+    \node[caja,right=12mm of q,yshift=9mm] (c) {Claude\\argumenta};
+    \node[caja,right=12mm of q,yshift=-9mm] (x) {Codex\\objeta};
+    \node[caja,right=48mm of q] (s) {Acuerdo,\\desacuerdo\\o abierto};
+    \node[caja,right=9mm of s,fill=carmin,text=white,draw=carmin] (h) {Ustedes\\revisan};
+    \draw[f] (q) -- (c);
+    \draw[f,{Stealth}-{Stealth}] (c) -- (x);
+    \draw[f] (c.east) -- (s);
+    \draw[f] (x.east) -- (s);
+    \draw[f] (s) -- (h);
+  \end{tikzpicture}
+  \end{center}
+  \vskip 3mm
+  \begin{itemize}
+    \item Nadie tiene asignado defender un lado ni ganar.
+    \item Son modelos de empresas distintas: algunos puntos ciegos no coinciden. Otros sí.
+  \end{itemize}
+  \begin{center}\alert{El consenso no es la verdad. Es lo que toca revisar.}\end{center}
+\end{frame}
+
+\begin{frame}{La skill Consensus I: qué hace}
+  Les presento a la protagonista: una skill de \textbf{Branden Fitelson} que organiza el debate entre Claude Code y Codex.
+
+  \vskip 3mm
+  Cada turno termina con un reporte:
+  \begin{itemize}
+    \item un \texttt{CHECKPOINT} de seis campos: veredicto provisional, qué hay de nuevo, qué obstáculo queda, cuál es el siguiente paso, tiempo y costo,
+    \item y una última línea literal: \texttt{VERDICT: AGREE} o \texttt{VERDICT: DISAGREE}.
+  \end{itemize}
+  \vskip 3mm
+  Guarda el debate completo y, si hay consenso, escribe una síntesis.
+
+  \fuente{\href{https://github.com/fitelson/consensus-skill}{\texttt{github.com/fitelson/consensus-skill}} (licencia MIT).}
+\end{frame}
+
+\begin{frame}{La skill Consensus II: cómo termina}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{Desenlace} & \textbf{Cuándo}\\
+    \midrule
+    Consenso & dos reportes válidos seguidos dicen \texttt{AGREE}\\
+    Trabado & dos seguidos dicen \texttt{DISAGREE} y no aportan nada nuevo\\
+    Sin consenso & se acabaron las rondas (por defecto, seis)\\
+    Falla técnica & un plazo vencido, un corte, falta de cuota\\
+    \bottomrule
+  \end{tabular}
+  \vskip 5mm
+  \begin{alertblock}{Ojo}
+    Una falla técnica \textbf{no} es un desacuerdo filosófico. Y acordar que algo queda sin resolver es acordar eso, no haberlo demostrado.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{La skill Consensus III: usarla}
+  No memoricen nada de esto: está paso a paso en el material.
+  Hace falta Mac, Linux o Windows con WSL, Python, Git, Claude Code (plan de pago) y Codex.
+\begin{lstlisting}
+# comprobar sin gastar cuota
+consensus --resolve-models
+
+# un debate de práctica, máximo dos rondas
+consensus --quiet --max-rounds 2 \
+  --save resultado.md --progress progreso.md < pregunta.txt
+\end{lstlisting}
+  \vskip 2mm
+  \begin{itemize}
+    \item La instalación, paso a paso: \texttt{guias/2-consensus-skill.md}.
+    \item O que su propia IA los acompañe: adjúntenle \texttt{PARA-TU-IA.md}.
+    \item Lo que escriban se envía a Anthropic y a OpenAI, y consume cuota.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Sin instalar nada: el debate a mano}
+  ¿La terminal les dio un poco de miedo? Hay otra puerta: dos chats en el navegador y ustedes de mensajeros. (Es una imitación, no la skill.)
+  \begin{enumerate}
+    \item Conversación nueva en cada asistente, si se puede en modo temporal.
+    \item A recibe las reglas y la pregunta.
+    \item B recibe lo mismo y la respuesta de A: «busca el error más serio».
+    \item Se alternan, copiando las respuestas \alert{enteras}.
+    \item Se detienen con dos \texttt{ACUERDO} seguidos, si se traba, o a las tres rondas.
+    \item Revisan.
+  \end{enumerate}
+  \vskip 3mm
+  {\small Los mensajes listos para copiar: \texttt{plantillas/debate-manual.md}.}
+\end{frame}
+
+% ===============================================================
+% 4. PREGUNTAR, REVISAR Y PRACTICAR
+% ===============================================================
+\begin{frame}{La pregunta decide casi todo}
+  Buena noticia: aquí lo que ya saben de filosofía es lo que más cuenta.
+  \begin{enumerate}
+    \item Qué se quiere saber, en una frase que admita respuesta.
+    \item Definiciones y supuestos.
+    \item Qué cuenta como respuesta: un argumento reconstruido, la premisa más débil, un contraejemplo o «queda abierto».
+    \item Qué \emph{no} cuenta.
+    \item La objeción más fuerte.
+    \item Las fuentes, con edición y página.
+    \item «No fuercen un acuerdo».
+  \end{enumerate}
+  \vskip 2mm
+  \begin{block}{Antes de lanzar}
+    Para cada resultado posible, ¿qué creería distinto? ¿Se resuelve leyendo una tarde?
+  \end{block}
+\end{frame}
+
+\begin{frame}{Dos maneras de preguntar}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.42\textwidth}
+    \begin{alertblock}{Débil}
+      «¿Qué piensas del idealismo alemán?»
+
+      \vskip 4mm
+      «Demuestra que mi tesis es correcta.»
+    \end{alertblock}
+    \column{0.54\textwidth}
+    \begin{block}{Mejor}
+      «En el §135 que adjunto, ¿por qué dice Hegel que de la moral de Kant no sale ningún deber concreto? ¿Qué premisa necesita?»
+
+      \vskip 2mm
+      «¿Se sigue mi tesis de estas premisas? Si no, describe un caso donde las premisas sean verdaderas y la tesis falsa.»
+    \end{block}
+  \end{columns}
+  \vskip 4mm
+  Noten la diferencia: a las preguntas de la derecha se les puede responder \emph{mal}, y por eso se pueden revisar.
+\end{frame}
+
+\begin{frame}{Revisar: la parte que no se delega}
+  Revisar es leer como el árbitro más amable y más terco.
+  \begin{itemize}
+    \item ¿Cómo terminó? ¿Respondieron \emph{mi} pregunta?
+    \item ¿Entró un supuesto de contrabando?
+    \item Rehacer el argumento paso a paso, con las propias palabras.
+    \item Abrir cada fuente en la página citada.
+    \item Buscar antecedentes antes de pensar que algo es nuevo.
+    \item Pedir a una conversación nueva el primer paso inválido.
+    \item Explicárselo a una persona.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Práctica (20 minutos)}
+  ¡Les toca! En parejas, con el debate a mano. Elijan una pregunta o traigan la suya. Aquí equivocarse no cuesta nada.
+  \vskip 3mm
+  \begin{center}
+  \small
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{98mm}@{}}
+    \toprule
+    Epistemología & ¿Muestran los casos de Gettier que saber no es tener una creencia verdadera y justificada?\\[1mm]
+    Lenguaje & ¿Logra Davidson mostrar que la idea misma de un esquema conceptual es ininteligible?\\[1mm]
+    Mente & ¿Refuta el caso de Mary, de Frank Jackson, al fisicalismo?\\[1mm]
+    Idealismo alemán & ¿Por qué rechaza Hegel la filosofía moral de Kant? ¿Tiene razón al llamarla un formalismo vacío?\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vskip 2mm
+  Pidan a los dos: reconstruir con premisas, señalar la más débil y separar al autor de la reconstrucción.
+  \vskip 2mm
+  {\small Las cuatro preguntas, listas para copiar: \texttt{ejemplos/00-practica}.}
+\end{frame}
+
+\begin{frame}{Práctica: antes de creerles}
+  Pregúntense:
+  \vskip 2mm
+  \begin{enumerate}
+    \item ¿Respondieron la pregunta que hicimos, o una parecida y más fácil?
+    \item ¿Qué es del autor y qué puso el modelo?
+    \item Elijan una cita y búsquenla. ¿Existe? ¿Dice eso?
+    \item ¿Alguno cedió por cortesía, sin un argumento nuevo?
+    \item ¿Cuál es la objeción más fuerte que quedó sin responder?
+  \end{enumerate}
+  \vskip 4mm
+  \begin{block}{Conversemos}
+    ¿Qué encontraron? Me interesa sobre todo en qué les fallaron.
+  \end{block}
+\end{frame}
+
+% ===============================================================
+% 5. UN EJEMPLO DE MI TRABAJO (despacio, una idea por diapositiva)
+% ===============================================================
+\begin{frame}{Un ejemplo de mi trabajo: ¿qué cree alguien?}
+  Yo trabajo en filosofía formal. Les muestro un problema de mi área para que vean hasta dónde puede llegar un debate. \textbf{Vamos despacio.} Solo habrá que sumar y comparar.
+  \vskip 4mm
+  \begin{block}{El problema}
+    No podemos mirar dentro de la cabeza de nadie, pero sí podemos ver qué elige. ¿Podemos saber qué \emph{cree} una persona mirando sus elecciones?
+  \end{block}
+  \vskip 3mm
+  Frank Ramsey, en 1926, y L.~J.~Savage, en 1954, respondieron que sí. Buena parte de la teoría de la decisión parte de ahí, y Davidson se apoyó en esa tradición para pensar cómo interpretamos a otros.
+  \fuente{\textcite{ramsey1931}, \textcite{savage1954}, \textcite{davidson1980}.}
+\end{frame}
+
+\begin{frame}{La idea, con una sola apuesta}
+  Les ofrezco un café. Elijan cómo prefieren ganárselo:
+  \vskip 3mm
+  \begin{center}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    & Si mañana llueve & Si no llueve\\
+    \midrule
+    Apuesta A & un café & nada\\
+    Apuesta B & nada & un café\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vskip 3mm
+  Si eligen A, parece que la lluvia les resulta \textbf{más probable} que la no lluvia. El premio es el mismo, así que la diferencia tiene que estar en lo que creen.
+  \vskip 3mm
+  Por lo tanto, una elección parece mostrar una creencia.
+  \vskip 4mm
+  {\small Guarden este detalle: dimos por hecho que un café les importa lo mismo llueva o no. Volveremos a él.}
+\end{frame}
+
+\begin{frame}{La receta completa: creencias y deseos}
+  ¿Y \emph{cuánto} más probable? La receta clásica usa dos ingredientes:
+  \begin{itemize}
+    \item cuánto creen que pasará cada cosa (una \textbf{probabilidad}),
+    \item cuánto les importa cada premio (unos \textbf{puntos}).
+  \end{itemize}
+  \vskip 2mm
+  Para saber cuánto vale una apuesta se multiplica cada probabilidad por los puntos de lo que se gana en ese caso, y se suma.
+  \vskip 2mm
+  \begin{block}{Por ejemplo}
+    Creen que llueve con 60\,\%. Un café les vale 1 punto y un libro, 2. Entonces «café si llueve, libro si no» vale $0.6\times1 + 0.4\times2 = 1.4$.
+  \end{block}
+  \vskip 2mm
+  La teoría dice que una persona razonable elige como si hiciera esta cuenta. Si es así, podemos ir al revés: de sus elecciones a sus números.
+\end{frame}
+
+\begin{frame}{Les presento a Rosa}
+  Rosa también apuesta sobre la lluvia de mañana. Hay cinco premios, y para ella cada uno es mejor que el anterior:
+  \vskip 3mm
+  \begin{center}
+  \begin{tikzpicture}[
+      p/.style={draw=tinta,rounded corners=2pt,minimum height=10mm,minimum width=20mm,align=center,font=\small},
+      f/.style={-{Stealth},thick,draw=carmin}]
+    \node[p] (a) {nada};
+    \node[p,right=6mm of a] (b) {un café};
+    \node[p,right=6mm of b] (c) {un libro};
+    \node[p,right=6mm of c] (d) {una laptop};
+    \node[p,right=6mm of d] (e) {una beca};
+    \draw[f] (a)--(b); \draw[f] (b)--(c); \draw[f] (c)--(d); \draw[f] (d)--(e);
+  \end{tikzpicture}
+  \end{center}
+  \vskip 3mm
+  Una apuesta dice dos cosas: qué recibe Rosa si llueve y qué recibe si no llueve.
+  \vskip 3mm
+  Vamos a mirar solo \textbf{cuatro} elecciones suyas. Dos son con premios pequeños y dos con premios grandes.
+  \vskip 3mm
+  Para hacer cuentas, démosle puntos parejos a los premios:
+  \begin{center}nada 0, \quad café 1, \quad libro 2, \quad laptop 3, \quad beca 4.\end{center}
+\end{frame}
+
+\begin{frame}{Primero, premios pequeños}
+  \begin{center}
+  \small
+  \begin{tabular}{@{}llccr@{}}
+    \toprule
+    & & Si llueve & Si no llueve & Cuenta con 60\,\% de lluvia\\
+    \midrule
+    Elección 1 & \alert{\textbf{A, la elegida}} & nada & libro & $0.6\times0+0.4\times2=\mathbf{0.8}$\\
+    & B & café & nada & $0.6\times1+0.4\times0=0.6$\\
+    \midrule
+    Elección 2 & \alert{\textbf{A, la elegida}} & café & libro & $0.6\times1+0.4\times2=\mathbf{1.4}$\\
+    & B & libro & nada & $0.6\times2+0.4\times0=1.2$\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vskip 5mm
+  ¿Hay algo raro aquí? No. En las dos, Rosa se queda con la apuesta que vale más.
+  \vskip 3mm
+  Hace exactamente lo que haría alguien que cree que llueve con \textbf{60\,\%}.
+\end{frame}
+
+\begin{frame}{Después, premios grandes}
+  \begin{center}
+  \small
+  \begin{tabular}{@{}llccr@{}}
+    \toprule
+    & & Si llueve & Si no llueve & Cuenta con 75\,\% de lluvia\\
+    \midrule
+    Elección 3 & \alert{\textbf{A, la elegida}} & laptop & libro & $0.75\times3+0.25\times2=\mathbf{2.75}$\\
+    & B & libro & beca & $0.75\times2+0.25\times4=2.5$\\
+    \midrule
+    Elección 4 & \alert{\textbf{A, la elegida}} & beca & libro & $0.75\times4+0.25\times2=\mathbf{3.5}$\\
+    & B & laptop & beca & $0.75\times3+0.25\times4=3.25$\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vskip 5mm
+  Otra vez, todo normal. Hace lo que haría alguien que cree que llueve con \textbf{75\,\%}.
+  \vskip 3mm
+  \begin{block}{Y aquí empieza el problema}
+    Es la misma lluvia, la de mañana. ¿Rosa le da 60\,\% o 75\,\%?
+  \end{block}
+\end{frame}
+
+\begin{frame}{¿Y con otros puntos? Las elecciones 1 y 2}
+  Quizá otros puntos permitan usar un solo número. Veamos qué pasa \textbf{sin suponer cuántos puntos vale cada premio}.
+  \vskip 3mm
+  \begin{columns}[c,onlytextwidth]
+    \column{0.27\textwidth}
+    \centering\escalera{nada}{café}{libro}
+    \column{0.7\textwidth}
+    \small
+    Tomar A en lugar de B es aceptar un trato:
+    \vskip 2mm
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      & si no llueve, gana & si llueve, pierde\\
+      \midrule
+      Elección 1 & la escalera entera & el escalón 1\\
+      Elección 2 & la escalera entera & el escalón 2\\
+      \midrule
+      \textbf{Juntas} & \textbf{dos escaleras} & \textbf{una escalera}\\
+      \bottomrule
+    \end{tabular}
+    \vskip 3mm
+    Rosa acepta arriesgar una escalera para ganar dos. Eso solo conviene si la lluvia es \textbf{menos del doble} de probable que la no lluvia.
+    \vskip 2mm
+    Es decir: la probabilidad de lluvia es \alert{menor que $2/3$}.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Las elecciones 3 y 4}
+  Ahora la escalera va del libro a la beca. Hagamos lo mismo.
+  \vskip 3mm
+  \begin{columns}[c,onlytextwidth]
+    \column{0.27\textwidth}
+    \centering\escalera{libro}{laptop}{beca}
+    \column{0.7\textwidth}
+    \small
+    Tomar A en lugar de B es, esta vez:
+    \vskip 2mm
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      & si llueve, gana & si no llueve, pierde\\
+      \midrule
+      Elección 3 & el escalón 1 & la escalera entera\\
+      Elección 4 & el escalón 2 & la escalera entera\\
+      \midrule
+      \textbf{Juntas} & \textbf{una escalera} & \textbf{dos escaleras}\\
+      \bottomrule
+    \end{tabular}
+    \vskip 3mm
+    Rosa arriesga dos escaleras para ganar una. Eso solo conviene si la lluvia es \textbf{más del doble} de probable que la no lluvia.
+    \vskip 2mm
+    Es decir: la probabilidad de lluvia es \alert{mayor que $2/3$}.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Por lo tanto}
+  \vskip 2mm
+  \begin{center}
+  \begin{tikzpicture}[f/.style={-{Stealth},line width=1.4pt}]
+    \draw[thick,tinta] (0,0) -- (13.5,0);
+    \foreach \x/\t in {0/0,13.5/1} {\draw[thick,tinta] (\x,0.12) -- (\x,-0.12) node[below,font=\small] {\t};}
+    \draw[dashed,thick,tinta] (9,-0.2) -- (9,1.55) node[above,font=\small] {$2/3$};
+    \fill[indigo] (8.1,0) circle (2.4pt) node[below=3pt,font=\small] {60\,\%};
+    \fill[carmin] (10.125,0) circle (2.4pt) node[below=3pt,font=\small] {75\,\%};
+    \draw[f,indigo] (8.8,0.55) -- (4.4,0.55);
+    \node[above,font=\small,align=center,text=indigo] at (5.4,0.65) {Elecciones 1 y 2:\\\textbf{por debajo} de $2/3$};
+    \draw[f,carmin] (9.2,0.55) -- (13.4,0.55);
+    \node[above,font=\small,align=center,text=carmin] at (11.4,0.65) {Elecciones 3 y 4:\\\textbf{por encima} de $2/3$};
+    \node[below,font=\scriptsize,text=tinta!70] at (4,-0.3) {¿Qué tan probable cree Rosa que llueva?};
+  \end{tikzpicture}
+  \end{center}
+  \vskip 5mm
+  Ningún número está a los dos lados a la vez.
+  \vskip 3mm
+  Por lo tanto, \alert{ninguna probabilidad} explica las cuatro elecciones de Rosa, demos a los premios los puntos que les demos.
+\end{frame}
+
+\begin{frame}{¿No será que Rosa es irracional?}
+  Es lo primero que uno piensa. Pero ella cumple reglas que solemos pedir a quien elige bien:
+  \vskip 2mm
+  \begin{enumerate}
+    \item \textbf{No da vueltas en círculo.} Si prefiere X a Y, e Y a Z, prefiere X a Z.
+    \item \textbf{No desperdicia.} Nunca prefiere una apuesta que le da menos pase lo que pase.
+    \item \textbf{Ignora lo que no cambia.} Si dos apuestas le dan lo mismo cuando llueve, decide mirando solo qué pasa cuando no llueve. Y al revés.
+    \item \textbf{No vacila sobre la lluvia.} Con dos premios cualesquiera, siempre prefiere que el mejor le toque si llueve.
+  \end{enumerate}
+  \vskip 3mm
+  Y las cumple en las 25 apuestas posibles, sin una sola excepción.
+  \fuente{En la teoría de Savage, estas ideas corresponden a sus primeros postulados. Las cuentas están al final y en el material.}
+\end{frame}
+
+\begin{frame}{Tres salidas, y ninguna es gratis}
+  \begin{block}{1. «Rosa es irracional».}
+    Entonces hay que decir qué regla rompe. No es ninguna de esas cuatro, así que hay que proponer otra y mostrar que la razón la exige.
+  \end{block}
+  \begin{block}{2. «Es razonable, pero no tiene un número».}
+    Considera más probable que llueva, y no hay un \emph{cuánto}. Entonces elegir bien no garantiza tener grados de creencia medibles.
+  \end{block}
+  \begin{block}{3. «Tiene un número, pero con lluvia los premios le importan distinto».}
+    Entonces cualquier número sirve, 10\,\% o 90\,\%, si ajustamos los puntos. Sus elecciones ya no dicen cuál es el suyo.
+  \end{block}
+  \begin{center}Hay más salidas. \alert{¿Con cuál se quedan?}\end{center}
+\end{frame}
+
+\begin{frame}{La moraleja}
+  La idea que quiero que se lleven es la siguiente.
+  \vskip 3mm
+  \begin{beamercolorbox}[wd=\textwidth,sep=3mm]{block body}
+    \large Para leer lo que alguien cree en lo que hace no basta con que elija de manera coherente. Quien interpreta tiene que añadir supuestos que la conducta no le entrega.
+  \end{beamercolorbox}
+  \vskip 3mm
+  Noten que Savage sí obtiene un único número. Lo consigue porque supone, además, que siempre se pueden ofrecer apuestas más finas: por ejemplo, agregando tantos lanzamientos de moneda como haga falta.
+  \vskip 3mm
+  Ese supuesto no es una regla de buen razonamiento. Pide, sobre todo, que haya muchísimas apuestas disponibles.
+  \vskip 3mm
+  Lo que investigo es \textbf{cuánto trabajo hacen supuestos como ese}.
+\end{frame}
+
+\begin{frame}{Por qué importa más allá de las apuestas}
+  \begin{description}[Epistemología\quad]
+    \item[Mente] Si creer algo en cierto grado es estar dispuesto a elegir de cierto modo, ¿en qué grado cree Rosa que lloverá?
+    \item[Lenguaje] El intérprete de Davidson atribuye creencias y deseos a la vez, suponiendo que el otro es racional. ¿Cuánta racionalidad hace falta, y qué más?
+    \item[Epistemología] Se ha argumentado que las creencias racionales siguen las leyes de la probabilidad porque la elección racional lo exige. Rosa obliga a mirar qué más supone ese argumento.
+  \end{description}
+  \vskip 4mm
+  Como ven, la pregunta empieza con una cuenta y termina siendo sobre cómo entendemos a otras personas.
+  \fuente{Para seguir leyendo: \textcite{zynda2000} y \textcite{meachamweisberg2011}.}
+\end{frame}
+
+\begin{frame}{¿Y qué hizo el debate?}
+  Volvamos a las herramientas.
+  \vskip 3mm
+  \begin{itemize}
+    \item \textbf{La pregunta:} si a las reglas usuales les añadimos una condición más, inspirada en Ramsey, ¿ya basta para leer la probabilidad?
+    \item \textbf{La respuesta:} el debate llegó a Rosa. Cumple las reglas, cumple también la condición añadida, y sigue sin haber número.
+    \item \textbf{La revisión:} las cuentas se pueden repetir con un programa que está en el material.
+  \end{itemize}
+  \vskip 3mm
+  \begin{alertblock}{Lo que \emph{no} muestra}
+    No refuta el teorema de Savage, que supone un mundo mucho más rico. No es algo sin precedentes: \textcite{fitelson2026savage} da un mecanismo muy parecido. Y no ha pasado por revisión de pares.
+  \end{alertblock}
+\end{frame}
+
+% ===============================================================
+% 6. LECCIONES Y DEEP DRAFTER
+% ===============================================================
+\begin{frame}{Nuestro historial: 32 debates}
+  Antes de los consejos, los números, sin maquillaje.
+  \begin{center}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Terminaron en consenso & \textbf{25}\\
+    Terminaron sin consenso & \textbf{5}\\
+    Se abortaron por una falla & \textbf{2}\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vskip 2mm
+  Los que terminaron duraron de \textbf{11 a 65 minutos} (mediana: 29), casi siempre con un máximo de dos rondas.
+  \vskip 1mm
+  \begin{alertblock}{Lo que más nos sorprendió}
+    De los 7 que no llegaron a consenso, solo \textbf{3} fueron desacuerdos de fondo. En los otros 4, un participante no pudo terminar.
+  \end{alertblock}
+  {\scriptsize Noviembre y principios de diciembre de 2026. Esto no mide cuánto acierta el método.}
+\end{frame}
+
+\begin{frame}{Lo que aprendimos I: la máquina}
+  Nos equivocamos bastante para que a ustedes les pase menos.
+  \begin{itemize}
+    \item \textbf{«Sin consenso» podía ser plomería.} Un participante pensaba sin escribir reportes y vencía el plazo. (Hoy el plazo por defecto es de 30 minutos.)
+    \item \textbf{Creer a los archivos, no al relato.} Tres veces seguidas un participante dijo haber publicado un reporte que no publicó.
+    \item \textbf{Los modelos no llevan bien la hora.} Uno estimó dos horas y media en un debate que duró media.
+    \item \textbf{Tener sesión no es tener cuota.}
+    \item \textbf{No relanzar a ciegas.} Primero leer el diario del debate.
+    \item \textbf{Los participantes leen archivos.} Separar lo que no deben ver.
+    \item \textbf{La memoria la ponemos nosotros:} estado del proyecto, nota de relevo, registro de afirmaciones, siguiente pregunta.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lo que aprendimos II: la filosofía}
+  \begin{itemize}
+    \item \textbf{Consenso no es verdad.} Una síntesis llegó a afirmar más de lo demostrado.
+    \item \textbf{Los contraejemplos son oro.} Una afirmación de un borrador mío era falsa tal como estaba escrita. El debate halló un caso pequeño que lo mostraba, y la versión correcta, más modesta.
+    \item \textbf{La novedad se comprueba afuera.} Algo que creíamos nuestro ya estaba anticipado.
+    \item \textbf{Preguntas acotadas.} Una cosa por debate.
+    \item \textbf{Quien revisa no debería ser de la familia.} Coordinó ChatGPT y luego Claude, cada uno pariente de un participante: falta la mirada independiente.
+  \end{itemize}
+  \vskip 3mm
+  {\small Experiencia de un solo usuario, entre noviembre y diciembre de 2026.}
+\end{frame}
+
+\begin{frame}{Deep Drafter I: del argumento al artículo}
+  Para cuando ya tengan un argumento propio: un espacio de trabajo de \textbf{Simon Goldstein} para Claude Code, que armó después del artículo que vimos al principio. Ustedes ponen la tesis, los argumentos y las decisiones.
+  \vskip 3mm
+  \begin{center}
+  \begin{tikzpicture}[
+      caja/.style={draw=tinta,rounded corners=2pt,align=center,minimum height=10mm,minimum width=21mm,font=\scriptsize},
+      f/.style={-{Stealth},thick,draw=tinta}]
+    \node[caja] (a) {Resumen de\\una página};
+    \node[caja,right=5mm of a] (b) {Esquemas\\por capas};
+    \node[caja,right=5mm of b] (c) {Borrador\\y su voz};
+    \node[caja,right=5mm of c] (d) {Árbitros\\a ciegas};
+    \node[caja,right=5mm of d] (e) {Auditoría\\de citas};
+    \draw[f] (a)--(b); \draw[f] (b)--(c); \draw[f] (c)--(d); \draw[f] (d)--(e);
+  \end{tikzpicture}
+  \end{center}
+  \vskip 3mm
+  Empezar: descargar la carpeta, abrirla en Claude Code y decir:
+  \begin{center}\texttt{Set up Deep Drafter for me}\end{center}
+
+  {\small Según su autor, solo funciona bien con una cuenta Claude Max.}
+  \fuente{\href{https://github.com/simondgoldstein/deep-drafter}{\texttt{github.com/simondgoldstein/deep-drafter}} (licencia MIT).}
+\end{frame}
+
+\begin{frame}{Deep Drafter II: antes de entusiasmarse}
+  \begin{itemize}
+    \item Goldstein señala fallas de lo que escribe la IA: estructura débil en textos largos, repeticiones, describir un argumento en vez de darlo, jerga.
+    \item Cuenta que normalmente reescribe desde cero el borrador que le entrega la herramienta.
+    \item Su experimento abrió un \href{https://dailynous.com/2026/08/13/philosophy-journal-publishes-largely-ai-authored-article-on-purpose-guest-post/}{debate intenso en \emph{Daily Nous}}.
+    \item Preguntas que quedan: calidad, volumen de envíos, aprendizaje, desigualdad de acceso.
+  \end{itemize}
+  \vskip 4mm
+  \begin{block}{Para discutir}
+    ¿Qué parte de escribir filosofía \emph{es} hacer filosofía?
+  \end{block}
+\end{frame}
+
+% ===============================================================
+% 7. CUIDADOS Y CIERRE
+% ===============================================================
+\begin{frame}{¿Cuánto escribe la IA?}
+  Entre no usarla y encargarle todo hay grados. Jessica Nash propone esta escala:
+  \begin{center}
+  \small
+  \begin{tabular}{@{}cll@{}}
+    \toprule
+    0 & Sin IA & Ustedes piensan, escriben y corrigen.\\
+    1 & Lectora & Les dice qué entendió de su texto.\\
+    2 & Editora & Sugiere cambios de lengua y de estructura.\\
+    3 & Compañera de ideas & Cuestiona el argumento y explora salidas.\\
+    4 & Planificadora & Organiza las ideas y la evidencia que ustedes dan.\\
+    5 & Redactora & Escribe a partir de sus notas o su esquema.\\
+    6 & Autora por encargo & Escribe a partir de un tema e instrucciones.\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vskip 2mm
+  Un debate suele estar en el 3. Deep Drafter, en el 5.
+  \begin{center}\alert{¿Hasta dónde se sentirían cómodos? ¿Qué permite su curso o su revista?}\end{center}
+  \fuente{Escala de J.~A.~Nash, \emph{AI Research Training} (2026), con nombres traducidos.}
+\end{frame}
+
+\begin{frame}{Las revistas ya tienen reglas}
+  \begin{block}{\emph{Philosophy \& Public Affairs}}
+    No acepta textos escritos sustancialmente por IA. Permite usarla en la investigación, pide describir cómo, y anuncia que usará detectores.
+  \end{block}
+  \begin{block}{\emph{Nature}, según el riesgo del uso}
+    Pulir el idioma está permitido. Redactar o sintetizar en extenso se declara y se verifica. Inventar evidencia, poner a la IA de autora o encargarle un arbitraje está prohibido.
+  \end{block}
+  \vskip 2mm
+  \begin{center}\large Lean la política \alert{antes de empezar}, no antes de enviar.\end{center}
+  \fuente{Resumen de J.~A.~Nash, con políticas consultadas el 29 de octubre de 2026. Verifiquen la versión vigente.}
+\end{frame}
+
+\begin{frame}{Antes de irse a casa a probar}
+  Nada de esto es para asustarlos. Son cuidados sencillos.
+  \vskip 3mm
+  \begin{description}[Privacidad\quad]
+    \item[Privacidad] Todo lo que suben sale de su computadora. Nada ajeno ni inédito sin permiso. Nada de datos de otras personas.
+    \item[Cuenta] No es igual una cuenta institucional que una personal. Revisen si la empresa entrena con sus conversaciones.
+    \item[Seguridad] Carpeta aparte. Leer antes de aprobar. No apagar las confirmaciones. No conectar correo o carpetas delicadas.
+    \item[Costo] Los debates gastan mucho. Empiecen con dos rondas.
+    \item[Autoría] Declaren el uso de IA. Cada afirmación y cada cita son suyas.
+  \end{description}
+\end{frame}
+
+\begin{frame}{Llévense el material}
+  \begin{columns}[c]
+    \column{0.62\textwidth}
+    {\footnotesize\href{\repourl}{\texttt{\repocorto}}}
+
+    \vskip 4mm
+    \begin{enumerate}
+      \item Botón verde \textbf{Code}, luego \textbf{Download ZIP}.
+      \item Adjunten \texttt{PARA-TU-IA.md} a su asistente.
+      \item Pídanle que los guíe.
+    \end{enumerate}
+    \vskip 3mm
+    Empiecen por \texttt{ejemplos/00-practica}.
+    \column{0.3\textwidth}
+    \centering\qrcode[height=36mm]{\repourl}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Declaración de uso de IA}
+  \small
+  \begin{itemize}
+    \item Estas diapositivas y el repositorio fueron redactados con \textbf{Claude} (Claude Sonnet 5.5, Anthropic), a pedido y con indicaciones mías.
+    \item Claude propuso la estructura, redactó, revisó las notas e historiales de nuestros debates, leyó la documentación de las herramientas y las fuentes de los tres casos, escribió y ejecutó las verificaciones y compiló este PDF.
+    \item La parte sobre modelos de lenguaje y revistas resume material de \textbf{Jessica A. Nash} (MAD Lab, Duke), quien declara haber preparado parte del suyo con Codex.
+    \item El ejemplo de Rosa salió de debates entre Claude y Codex (OpenAI). Lo revisaron modelos de esas mismas familias: \alert{no es una revisión independiente}.
+    \item La responsabilidad por lo que se presenta es mía.
+  \end{itemize}
+  \vskip 3mm
+  Si encuentran un error, por favor díganmelo.
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Referencias}
+  \nocite{*}
+  \printbibliography[heading=none]
+\end{frame}
+
+\begin{frame}[plain]
+  \vfill
+  \begin{center}
+    {\LARGE\bfseries ¡Gracias por venir!\par}
+    \vskip 2mm
+    {\large ¿Preguntas?\par}
+    \vskip 3mm
+    {\color{carmin}\rule{22mm}{1.5pt}}
+  \end{center}
+  \vfill
+  \begin{columns}[T]
+    \column{0.42\textwidth}
+    \centering\qrcode[height=24mm]{\repourl}\\[2mm]{\small El material del taller}
+    \column{0.42\textwidth}
+    \centering\qrcode[height=24mm]{https://fitelson.substack.com/}\\[2mm]{\small El Substack de Branden}
+  \end{columns}
+  \vfill
+\end{frame}
+
+% ===============================================================
+% RESPALDO (por si alguien quiere ver las cuentas)
+% ===============================================================
+\appendix
+
+\begin{frame}{Respaldo: todos los puntos de Rosa}
+  Para ordenar las 25 apuestas, Rosa suma dos números: uno por el premio que da con lluvia y otro por el que da sin lluvia.
+  \vskip 3mm
+  \begin{center}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Premio & nada & café & libro & laptop & beca\\
+    \midrule
+    Si llueve & 0 & 9 & 18 & 198 & 378\\
+    Si no llueve & 0 & 6 & 12 & 72 & 132\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vskip 3mm
+  Entre premios pequeños cada salto vale 9 con lluvia y 6 sin lluvia: 9 de cada 15, es decir, 60\,\%. Entre premios grandes vale 180 y 60: 75\,\%.
+  \vskip 3mm
+  Con este orden no hay empates ni círculos, se respetan la dominancia y el principio de la cosa segura, y se cumplen los postulados P1 a P5 de Savage.
+\end{frame}
+
+\begin{frame}{Respaldo: la prueba con letras}
+  Sea $p$ la probabilidad de lluvia, $q=1-p$, y $u_1,\dots,u_5$ los puntos de nada, café, libro, laptop y beca.
+  \vskip 3mm
+  De las elecciones 1 y 2:\quad $q\,(u_3-u_1) > p\,(u_2-u_1)$ \ y \ $q\,(u_3-u_1) > p\,(u_3-u_2)$.\\[1mm]
+  Sumando, $2q\,(u_3-u_1) > p\,(u_3-u_1)$. Luego $2q>p$, es decir, $p<2/3$.
+  \vskip 4mm
+  De las elecciones 3 y 4:\quad $p\,(u_4-u_3) > q\,(u_5-u_3)$ \ y \ $p\,(u_5-u_4) > q\,(u_5-u_3)$.\\[1mm]
+  Sumando, $p\,(u_5-u_3) > 2q\,(u_5-u_3)$. Luego $p>2q$, es decir, $p>2/3$.
+  \vskip 4mm
+  \begin{center}Contradicción. $\qquad\square$\end{center}
+\end{frame}
+
+\end{document}

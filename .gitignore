@@ -1,0 +1,27 @@
+# Registros de debates: pueden contener texto privado. No los publiques.
+mis-debates/
+*.jsonl
+*.protocol.json
+*.progress.md
+*progreso*.md
+resultado*.md
+
+# Archivos temporales de LaTeX
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+
+__pycache__/
+
+# Datos que van solo en la copia local de las diapositivas
+diapositivas/notas-locales.tex

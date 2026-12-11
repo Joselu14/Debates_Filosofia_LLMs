@@ -1,0 +1,27 @@
+Pregunta de práctica para un debate.
+
+DEFINICIONES
+Omega es un conjunto finito y no vacío de estados. P es una probabilidad sobre Omega.
+A es un conjunto cualquiera de estados. E1, ..., Ek es una partición de Omega en
+conjuntos no vacíos, todos con probabilidad positiva.
+Tu opinión inicial sobre A es P(A). Si aprendes que estás en la celda Ei, pasa a ser
+P(A | Ei).
+La INEXACTITUD de una opinión q sobre A en un estado w es (q - v)^2, donde v = 1 si
+w está en A y v = 0 si no. Menos es mejor.
+
+PREGUNTA
+Evalúen las dos afirmaciones, sin dar por hecho que alguna sea verdadera o falsa.
+C1. P(A) es igual a la suma, sobre las celdas, de P(Ei) por P(A | Ei).
+C2. En todo estado de probabilidad positiva, la inexactitud después de aprender la
+celda correcta es menor o igual que antes.
+
+QUÉ CUENTA COMO RESPUESTA
+Para cada afirmación, una demostración general o un contraejemplo completo: estados,
+probabilidades, A, partición, estado real y las dos inexactitudes. Distingan lo que
+pasa en un estado concreto de lo que pasa en promedio, sin cambiar la pregunta.
+
+QUÉ NO CUENTA
+Apelar a la autoridad de un autor, o responder sobre el promedio cuando C2 pregunta
+por cada estado.
+
+Respondan en español. No fuercen un acuerdo.
