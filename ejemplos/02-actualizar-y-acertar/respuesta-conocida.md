@@ -29,4 +29,4 @@ Imagina que te tocó la roja redonda y alguien te dice, con verdad, «es redonda
 
 - ¿Dieron todos los números, o solo la idea?
 - ¿Alguien contestó «en promedio mejora» como si eso respondiera C2?
-- Que los dos modelos coincidan no agrega nada si no puedes rehacer la cuenta.
+- Que los dos modelos coincidan no agrega nada si no puedes rehacer el cálculo.

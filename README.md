@@ -55,7 +55,7 @@ Tres casos para abrir el apetito:
 ## Antes de usarlo
 
 - Lo que escribas o adjuntes se envía a las empresas que ofrecen los modelos. No subas material privado ni textos inéditos de otras personas sin su permiso.
-- La skill Consensus gasta cuota de pago. Los agentes pueden leer archivos y ejecutar programas según los permisos que les des. Lee [privacidad, costos y honestidad](guias/6-privacidad-costos-honestidad.md).
+- La skill Consensus gasta el límite de uso de tu plan de pago. Los agentes pueden leer archivos y ejecutar programas según los permisos que les des. Lee [privacidad, costos y honestidad](guias/6-privacidad-costos-honestidad.md).
 - Las herramientas cambian rápido. Las instrucciones se contrastaron con la documentación disponible el 10 y 11 de diciembre de 2026, pero no se ensayaron en una computadora recién preparada. Si algo difiere, manda la documentación oficial.
 
 ## Licencia

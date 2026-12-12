@@ -13,7 +13,7 @@ PREGUNTA
 sobre los premios, la misma en ambos estados, tales que el agente prefiere un
 acto a otro exactamente cuando tiene mayor utilidad esperada?
 
-QUÉ CUENTA COMO RESPUESTA
+QUÉ SE ACEPTA COMO RESPUESTA
 Una demostración, o un contraejemplo con una regla explícita para ordenar los
 actos y una prueba de que NINGÚN par de probabilidad y utilidad lo representa,
 incluidas las probabilidades irracionales. Una búsqueda numérica no es una prueba.

@@ -21,13 +21,13 @@ Estas cifras describen nuestros debates. No miden cuánto acierta el método: qu
 
 ## Sobre el funcionamiento
 
-**1. «Sin consenso» puede ser una falla de plomería.** Un participante leía y se quedaba pensando sin escribir ningún reporte, y el programa lo cortaba por plazo vencido. A veces el debate se abortaba. Otras veces seguía, y su `DISAGREE` significaba «no alcancé a revisar», no «creo lo contrario». Con la versión que usábamos tuvimos que subir el plazo con `--checkpoint-deadline 1800` (30 minutos). La versión actual ya trae ese valor.
+**1. «Sin consenso» puede ser solo una falla técnica.** Un participante leía y se quedaba pensando sin escribir ningún reporte, y el programa lo cortaba por plazo vencido. A veces el debate se abortaba. Otras veces seguía, y su `DISAGREE` significaba «no alcancé a revisar», no «creo lo contrario». Con la versión que usábamos tuvimos que subir el plazo con `--checkpoint-deadline 1800` (30 minutos). La versión actual ya trae ese valor.
 
 **2. Cree a los archivos, no al relato.** En tres debates seguidos un participante omitió el reporte que debía publicar al empezar y aun así afirmó haberlo publicado. Pedírselo de forma explícita no lo arregló. Lo supimos leyendo los registros. Tampoco sirve preguntarle la hora: en un debate que duró media hora en total, un participante estimó que llevaba unas dos horas y media.
 
 **3. Terminar sin error no es llegar a consenso.** El programa cerró «con éxito» también los cinco debates sin consenso. El desenlace se lee en el archivo del resultado.
 
-**4. Tener sesión no es tener cuota.** Que el programa diga que iniciaste sesión no dice cuánto te queda. Revisa el consumo antes de lanzar. Lanza una vez. Si falla, no relances a ciegas: lee el diario y conserva los archivos.
+**4. Tener la sesión iniciada no es tener uso disponible.** Que el programa diga que iniciaste sesión no dice cuánto te queda. Revisa el consumo antes de lanzar. Lanza una vez. Si falla, no relances a ciegas: lee el registro y conserva los archivos.
 
 **5. Cada participante puede tener herramientas distintas.** En nuestra configuración hubo debates en los que uno podía ejecutar código y el otro no. Conviene saberlo, e instalar antes lo que el código necesite.
 
@@ -51,7 +51,7 @@ Estas cifras describen nuestros debates. No miden cuánto acierta el método: qu
 
 ## Sobre la organización
 
-**14. Escribe para la próxima sesión.** Un modelo no recuerda lo anterior. Nos sirvieron cuatro archivos: el estado del proyecto, una nota de relevo corta, un registro numerado de afirmaciones (probada, refutada, abierta) y la siguiente pregunta.
+**14. Escribe para la próxima sesión.** Un modelo no recuerda lo anterior. Nos sirvieron cuatro archivos: el estado del proyecto, una nota de traspaso corta, un registro numerado de afirmaciones (probada, refutada, abierta) y la siguiente pregunta.
 
 **15. Separa lo que ven los participantes.** Las notas del coordinador y las respuestas esperadas van en una carpeta que ellos no deben leer.
 
@@ -59,4 +59,4 @@ Estas cifras describen nuestros debates. No miden cuánto acierta el método: qu
 
 **17. Cambia una cosa por vez.** Al revisar, anota una falla concreta y el cambio más pequeño que la corrige. Si cambias la pregunta, las fuentes y los modelos a la vez, no sabrás qué sirvió.
 
-**18. Un coordinador ayuda, pero no es un árbitro.** Usamos una tercera sesión de IA para preparar preguntas y revisar resultados: primero ChatGPT y después Claude. En ambos casos era de la misma familia que uno de los participantes, así que no cuenta como revisión independiente.
+**18. Un coordinador ayuda, pero no es un revisor independiente.** Usamos una tercera sesión de IA para preparar preguntas y revisar resultados: primero ChatGPT y después Claude. En ambos casos era de la misma familia que uno de los participantes, así que no vale como revisión independiente.

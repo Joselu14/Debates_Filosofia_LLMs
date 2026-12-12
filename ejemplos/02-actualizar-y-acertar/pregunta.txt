@@ -15,12 +15,12 @@ C1. P(A) es igual a la suma, sobre las celdas, de P(Ei) por P(A | Ei).
 C2. En todo estado de probabilidad positiva, la inexactitud después de aprender la
 celda correcta es menor o igual que antes.
 
-QUÉ CUENTA COMO RESPUESTA
+QUÉ SE ACEPTA COMO RESPUESTA
 Para cada afirmación, una demostración general o un contraejemplo completo: estados,
 probabilidades, A, partición, estado real y las dos inexactitudes. Distingan lo que
 pasa en un estado concreto de lo que pasa en promedio, sin cambiar la pregunta.
 
-QUÉ NO CUENTA
+QUÉ NO SE ACEPTA
 Apelar a la autoridad de un autor, o responder sobre el promedio cuando C2 pregunta
 por cada estado.
 

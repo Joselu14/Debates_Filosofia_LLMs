@@ -14,7 +14,7 @@
 | ¿Responde exactamente a lo que pregunté, o a una versión más fácil? | |
 | Supuestos que usa el argumento | |
 | ¿Alguno no estaba en la pregunta? | |
-| Pasos o cuentas que rehíce (cómo) | |
+| Pasos o cálculos que rehice (cómo) | |
 | ¿Lo atribuido a cada autor está en el autor? | |
 | Fuentes que abrí, con página | |
 | Fuentes que no pude abrir | |

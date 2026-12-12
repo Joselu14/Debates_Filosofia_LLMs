@@ -6,4 +6,4 @@ Un ejercicio opcional y formal, con respuesta conocida. Pide un poco de probabil
 2. Llena la [hoja de revisión](../../plantillas/revision.md).
 3. Solo entonces abre [`respuesta-conocida.md`](respuesta-conocida.md).
 
-Para repetir las cuentas: `python3 verificar.py`.
+Para repetir los cálculos: `python3 verificar.py`.

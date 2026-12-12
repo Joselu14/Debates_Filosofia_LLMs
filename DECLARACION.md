@@ -16,8 +16,8 @@ El repositorio y las diapositivas fueron redactados con **Claude** (modelo Claud
 ## En los resultados que se presentan
 
 - El ejemplo 01 salió de debates entre **Claude** y **Codex** (OpenAI) con la skill Consensus, sobre preguntas preparadas para esta investigación. Los ejemplos 02 y 03 son resultados conocidos, preparados como ejercicios. El ejemplo 00 son preguntas clásicas, sin respuesta dada.
-- Antes de este taller, el ejemplo 01 lo revisó además un modelo de IA que coordinaba la investigación, y Claude rehízo las cuentas al preparar este material. Son las mismas familias de modelos que participaron, así que **no es una revisión independiente**.
-- Las cuentas de los ejemplos se pueden repetir con los archivos `verificar.py`, que usan aritmética exacta.
+- Antes de este taller, el ejemplo 01 lo revisó además un modelo de IA que coordinaba la investigación, y Claude rehízo los cálculos al preparar este material. Son las mismas familias de modelos que participaron, así que **no es una revisión independiente**.
+- Los cálculos de los ejemplos se pueden repetir con los archivos `verificar.py`, que usan aritmética exacta.
 - **El resultado del ejemplo 01 no ha pasado por revisión de pares**, y no se afirma que su fenómeno sea nuevo.
 
 ## Cómo comprobarlo

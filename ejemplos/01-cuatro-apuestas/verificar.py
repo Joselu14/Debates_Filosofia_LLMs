@@ -28,7 +28,7 @@ bien = []
 bien.append(comprobar("Las 25 apuestas tienen valores distintos (no hay empates)",
                       len({V(f) for f in apuestas}) == 25))
 
-# Orden completo y transitivo: automático, porque se ordena con un número.
+# Orden completo y transitivo: automático, porque se ordena con un puntaje.
 
 bien.append(comprobar("Dominancia: mejorar un premio sin empeorar el otro siempre se prefiere",
                       all(V(f) > V(g) for f in apuestas for g in apuestas

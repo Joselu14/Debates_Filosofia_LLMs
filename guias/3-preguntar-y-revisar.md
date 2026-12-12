@@ -8,8 +8,8 @@ Usa [la plantilla](../plantillas/pregunta.md). Una buena pregunta dice:
 
 1. **Qué se quiere saber**, en una o dos frases que admitan respuesta.
 2. **Las definiciones y supuestos** que se dan por sentados.
-3. **Qué cuenta como respuesta**: un argumento reconstruido, un argumento con una premisa extra que hay que nombrar, un contraejemplo, o «queda abierto».
-4. **Qué no cuenta**: repetir la pregunta, apelar a la autoridad, cambiar las definiciones.
+3. **Qué se acepta como respuesta**: un argumento reconstruido, un argumento con una premisa extra que hay que nombrar, un contraejemplo, o «queda abierto».
+4. **Qué no se acepta**: repetir la pregunta, apelar a la autoridad, cambiar las definiciones.
 5. **La objeción más fuerte** que habrá que enfrentar.
 6. **Las fuentes**, adjuntas, con edición y página.
 7. Que **no se fuerce un acuerdo**.
@@ -40,7 +40,7 @@ Usa [la hoja de revisión](../plantillas/revision.md).
 1. **¿Cómo terminó?** Consenso, sin consenso o interrumpido. Un corte técnico no es un desacuerdo filosófico.
 2. **¿Respondieron lo que preguntaste?** Escribe la conclusión con tus palabras y compárala con la pregunta.
 3. **¿Entró un supuesto de contrabando?** Haz la lista de todo lo que usa el argumento.
-4. **Rehaz el argumento** paso a paso, con tus palabras. Si hay cuentas, repítelas a mano o con un programa.
+4. **Rehaz el argumento** paso a paso, con tus palabras. Si hay cálculos, repítelos a mano o con un programa.
 5. **Abre cada fuente** en la página citada. Lo que no se abrió es una pista, no una cita.
 6. **Busca en la literatura** antes de pensar que algo es nuevo.
 7. **Pide a una conversación nueva** que busque el primer paso inválido.

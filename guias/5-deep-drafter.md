@@ -30,11 +30,11 @@ Claude te entrevista (área, revistas, preferencias), lee tus artículos y arma 
 
 Entrega un resumen de una página: la tesis, los argumentos principales, la revista, la extensión y de tres a cinco fuentes.
 
-El trabajo va por capas: esqueleto, esquema del argumento, esquema párrafo por párrafo, y recién entonces redacción. Después reescribe con tu estilo, hace que árbitros simulados lean a ciegas, audita las citas y verifica que cada etapa se haya hecho de verdad. Tú apruebas en cuatro momentos, y nada se sobrescribe.
+El trabajo va por capas: esqueleto, esquema del argumento, esquema párrafo por párrafo, y recién entonces redacción. Después reescribe con tu estilo, hace que revisores simulados lean a ciegas, audita las citas y verifica que cada etapa se haya hecho de verdad. Tú apruebas en cuatro momentos, y nada se sobrescribe.
 
 ## Cuidados
 
-- Goldstein mismo señala fallas: la estructura se debilita en textos largos, hay repeticiones, a veces describe un argumento en lugar de darlo y usa jerga oscura. También cuenta que normalmente reescribe desde cero el borrador de la IA.
+- Goldstein mismo señala fallas: la estructura se debilita en textos largos, hay repeticiones, a veces describe un argumento en lugar de darlo y usa jerga oscura. También dice que normalmente reescribe desde cero el borrador de la IA.
 - Cada revista tiene su política sobre el uso de IA, y cambian rápido. Léela **antes de empezar**, no antes de enviar.
 - El uso de estas herramientas es materia de debate en la profesión. Vale la pena leer la [nota de Goldstein en Daily Nous](https://dailynous.com/2026/08/13/philosophy-journal-publishes-largely-ai-authored-article-on-purpose-guest-post/) y las objeciones que recibió.
 - En un curso, pregunta antes qué está permitido.

@@ -82,16 +82,40 @@
   xleftmargin=2mm,xrightmargin=2mm,aboveskip=1mm,belowskip=1mm,
   literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
 
-% Dibujo de una "escalera" de premios
-\newcommand{\escalera}[3]{%
-  \begin{tikzpicture}[r/.style={draw=tinta,rounded corners=2pt,minimum width=18mm,minimum height=7mm,font=\small}]
-    \node[r] (a) at (0,0) {#1};
-    \node[r] (b) at (0,1.65) {#2};
-    \node[r] (c) at (0,3.3) {#3};
-    \draw[-{Stealth},line width=1.2pt,indigo] (a) -- node[right,font=\scriptsize] {escalón 1} (b);
-    \draw[-{Stealth},line width=1.2pt,carmin] (b) -- node[right,font=\scriptsize] {escalón 2} (c);
-    \draw[decorate,decoration={brace,amplitude=5pt},thick,tinta] (-1.15,-0.3) -- (-1.15,3.6)
-      node[midway,xshift=-11pt,rotate=90,font=\scriptsize] {la escalera entera};
+% Escalera de premios de un concurso, de abajo (nada) hacia arriba (beca).
+% #1 y #2: primer y último nivel del tramo que se resalta (0 y 0: ninguno).
+% #3: si vale 1, se muestran los puntos de cada nivel.
+\newcommand{\niveles}[3]{%
+  \begin{tikzpicture}[nv/.style={draw=tinta,rounded corners=2pt,minimum width=22mm,minimum height=6mm,inner sep=2pt,font=\small}]
+    \foreach \i/\nom in {1/nada,2/un café,3/un libro,4/una laptop,5/una beca}{
+      \edef\pc{\ifcase\i\or 8\or 20\or 36\or 58\or 85\fi}
+      \ifnum\i>3 \def\tc{white}\else\def\tc{tinta}\fi
+      \ifnum#1=0
+        \edef\est{fill=indigo!\pc!white,text=\tc}
+      \else
+        \ifnum\i<#1 \def\est{fill=niebla,draw=tinta!25,text=tinta!45}\else
+        \ifnum\i>#2 \def\est{fill=niebla,draw=tinta!25,text=tinta!45}\else
+        \def\est{fill=tinta,text=white}\fi\fi
+      \fi
+      \edef\opciones{nv,\est}
+      \expandafter\node\expandafter[\opciones] (n\i) at (0,{0.82*(\i-1)}) {\nom};
+    }
+    \ifnum#1=0
+      \draw[-{Stealth},thick,tinta!60] (-1.4,0) -- (-1.4,3.28) node[midway,above,sloped,font=\scriptsize] {mejor};
+    \fi
+    \ifnum#1>0
+      \pgfmathsetmacro{\ya}{0.82*(#1-1)}
+      \pgfmathsetmacro{\yb}{\ya+0.82}
+      \pgfmathsetmacro{\yc}{\ya+1.64}
+      \draw[-{Stealth},line width=1.3pt,indigo] (1.4,\ya) -- node[right,font=\scriptsize,inner sep=2pt] {salto 1} (1.4,\yb);
+      \draw[-{Stealth},line width=1.3pt,carmin] (1.4,\yb) -- node[right,font=\scriptsize,inner sep=2pt] {salto 2} (1.4,\yc);
+      \draw[decorate,decoration={brace,amplitude=5pt},thick,tinta] (-1.3,{\ya-0.35}) -- (-1.3,{\yc+0.35})
+        node[midway,xshift=-11pt,rotate=90,font=\scriptsize] {todo el tramo};
+    \fi
+    \ifnum#3=1
+      \foreach \i in {1,...,5}{\node[right=3mm of n\i,font=\small,text=carmin] {\ifcase\i\or 0\or 1\or 2\or 3\or 4\fi};}
+      \node[font=\scriptsize,text=carmin,anchor=south west] at (1.25,{0.82*4+0.3}) {puntos};
+    \fi
   \end{tikzpicture}}
 % Línea de fuente al pie de una diapositiva
 \newcommand{\fuente}[1]{\vfill{\scriptsize\color{tinta!65}#1\par}}
@@ -129,7 +153,7 @@
   \vskip 4mm
 \end{frame}
 
-\begin{frame}{¡Qué bueno que estén aquí!}
+\begin{frame}{¿De qué va este taller?}
   Esta charla es para quien hace filosofía y siente curiosidad, o desconfianza, por estas herramientas. Las dos cosas son bienvenidas.
   \vskip 5mm
   \begin{itemize}
@@ -143,7 +167,7 @@
 \begin{frame}{Antes que nada: gracias, Branden}
   % La foto es el archivo foto-branden.jpg, junto a este .tex
   \newcommand{\textobranden}{%
-    Lo que voy a explicarles me lo enseñó \textbf{Branden Fitelson} (Northeastern University). Él me anima a «esparcir la palabra», como dice.
+    Lo que voy a explicarles me lo enseñó \textbf{Branden Fitelson} (Northeastern University). Él me anima a «correr la voz», como dice.
     \vskip 2mm
     \begin{itemize}
       \item Lleva décadas en \textbf{razonamiento automatizado}: computadoras que buscan y comprueban demostraciones. Desde mucho antes de los modelos de lenguaje.
@@ -164,7 +188,7 @@
 
 \begin{frame}{¿Hasta dónde pueden llegar estas herramientas?}
   Antes de explicar nada, quiero mostrarles tres cosas que ya se hicieron.
-  La idea es la siguiente: con buenos modelos, un buen manejo del contexto y buenos debates, se puede hacer trabajo que de verdad cuenta para la investigación.
+  La idea es la siguiente: con buenos modelos, un buen manejo del contexto y buenos debates, se puede hacer trabajo que de verdad aporta a la investigación.
   \vskip 5mm
   \begin{columns}[T,onlytextwidth]
     \column{0.31\textwidth}
@@ -173,11 +197,11 @@
     \end{block}
     \column{0.31\textwidth}
     \begin{block}{Causalidad}
-      Una herramienta web que responde preguntas sobre causas.
+      Una herramienta web que responde preguntas sobre relaciones causales.
     \end{block}
     \column{0.31\textwidth}
     \begin{block}{Una publicación}
-      Un artículo escrito con IA en una revista de primer nivel.
+      Un artículo escrito con IA en una revista filosófica de primer nivel.
     \end{block}
   \end{columns}
   \vskip 5mm
@@ -203,11 +227,11 @@
     \column{0.68\textwidth}
     \small
     Imaginen que alguien dice: «quienes van al hospital mueren más que quienes se quedan en casa». ¿Los hospitales matan? No necesariamente: quienes van ya estaban más enfermos.
-    \vskip 2mm
-    \textbf{Observar} que algo ocurre no es lo mismo que \textbf{hacer} que ocurra. Judea Pearl desarrolló un cálculo, el \emph{cálculo do}, para no confundir ambas cosas.
-    \vskip 3mm
+    \vskip 1.5mm
+    Ya lo sabemos: correlación no es lo mismo que causalidad. Judea Pearl desarrolló un cálculo, el \emph{cálculo do}, para no confundir ambas cosas (basado en la tesis de que las relaciones causales son relaciones de intervención contrafácticas).
+    \vskip 1.5mm
     \textbf{DoSAT}, de Fitelson, lo vuelve una herramienta: escriben sus supuestos sobre causas y probabilidades, y responde si la conclusión se sigue. Si no se sigue, muestra un contraejemplo.
-    \vskip 2mm
+    \vskip 1.5mm
     Se construyó con Claude y Codex, usando debates como control de calidad.
     \column{0.26\textwidth}
     \centering
@@ -223,7 +247,7 @@
   \begin{itemize}
     \item \textbf{Claude} escribió casi toda la prosa.
     \item Goldstein dirigió como un asesor de tesis muy exigente: puso la tesis, planteó objeciones y tomó las decisiones.
-    \item Pasó tres rondas de revisión con dos árbitros anónimos, con el uso de IA declarado.
+    \item Pasó tres rondas de revisión con dos revisores anónimos, con el uso de IA declarado.
   \end{itemize}
   \vskip 3mm
   \begin{alertblock}{Noten lo que vino después}
@@ -243,7 +267,7 @@
     \item Termino con lo que aprendimos, Deep Drafter y los cuidados.
   \end{enumerate}
   \vskip 3mm
-  Vamos de a pocos, y paramos para preguntas cuando haga falta.
+  Vamos de a poco, y paramos para preguntas cuando haga falta.
 \end{frame}
 
 % ===============================================================
@@ -428,7 +452,7 @@
     \item Nadie tiene asignado defender un lado ni ganar.
     \item Son modelos de empresas distintas: algunos puntos ciegos no coinciden. Otros sí.
   \end{itemize}
-  \begin{center}\alert{El consenso no es la verdad. Es lo que toca revisar.}\end{center}
+  \begin{center}\alert{El consenso no es la verdad. Es lo que hay que revisar.}\end{center}
 \end{frame}
 
 \begin{frame}{La skill Consensus I: qué hace}
@@ -454,7 +478,7 @@
     Consenso & dos reportes válidos seguidos dicen \texttt{AGREE}\\
     Trabado & dos seguidos dicen \texttt{DISAGREE} y no aportan nada nuevo\\
     Sin consenso & se acabaron las rondas (por defecto, seis)\\
-    Falla técnica & un plazo vencido, un corte, falta de cuota\\
+    Falla técnica & un plazo vencido, un corte, se agotó el límite de uso\\
     \bottomrule
   \end{tabular}
   \vskip 5mm
@@ -467,7 +491,7 @@
   No memoricen nada de esto: está paso a paso en el material.
   Hace falta Mac, Linux o Windows con WSL, Python, Git, Claude Code (plan de pago) y Codex.
 \begin{lstlisting}
-# comprobar sin gastar cuota
+# comprobar sin gastar uso
 consensus --resolve-models
 
 # un debate de práctica, máximo dos rondas
@@ -478,7 +502,7 @@ consensus --quiet --max-rounds 2 \
   \begin{itemize}
     \item La instalación, paso a paso: \texttt{guias/2-consensus-skill.md}.
     \item O que su propia IA los acompañe: adjúntenle \texttt{PARA-TU-IA.md}.
-    \item Lo que escriban se envía a Anthropic y a OpenAI, y consume cuota.
+    \item Lo que escriban se envía a Anthropic y a OpenAI, y gasta su límite de uso.
   \end{itemize}
 \end{frame}
 
@@ -500,19 +524,19 @@ consensus --quiet --max-rounds 2 \
 % 4. PREGUNTAR, REVISAR Y PRACTICAR
 % ===============================================================
 \begin{frame}{La pregunta decide casi todo}
-  Buena noticia: aquí lo que ya saben de filosofía es lo que más cuenta.
+  Buena noticia: aquí lo que ya saben de filosofía es lo que más importa.
   \begin{enumerate}
     \item Qué se quiere saber, en una frase que admita respuesta.
     \item Definiciones y supuestos.
-    \item Qué cuenta como respuesta: un argumento reconstruido, la premisa más débil, un contraejemplo o «queda abierto».
-    \item Qué \emph{no} cuenta.
+    \item Qué se acepta como respuesta: un argumento reconstruido, la premisa más débil, un contraejemplo o «queda abierto».
+    \item Qué \emph{no} se acepta.
     \item La objeción más fuerte.
     \item Las fuentes, con edición y página.
     \item «No fuercen un acuerdo».
   \end{enumerate}
   \vskip 2mm
   \begin{block}{Antes de lanzar}
-    Para cada resultado posible, ¿qué creería distinto? ¿Se resuelve leyendo una tarde?
+    Para cada resultado posible, ¿cómo respondería? ¿me haría cambiar de opinión?
   \end{block}
 \end{frame}
 
@@ -538,7 +562,7 @@ consensus --quiet --max-rounds 2 \
 \end{frame}
 
 \begin{frame}{Revisar: la parte que no se delega}
-  Revisar es leer como el árbitro más amable y más terco.
+  Revisar es leer como el revisor más amable y más terco.
   \begin{itemize}
     \item ¿Cómo terminó? ¿Respondieron \emph{mi} pregunta?
     \item ¿Entró un supuesto de contrabando?
@@ -593,7 +617,7 @@ consensus --quiet --max-rounds 2 \
   Yo trabajo en filosofía formal. Les muestro un problema de mi área para que vean hasta dónde puede llegar un debate. \textbf{Vamos despacio.} Solo habrá que sumar y comparar.
   \vskip 4mm
   \begin{block}{El problema}
-    No podemos mirar dentro de la cabeza de nadie, pero sí podemos ver qué elige. ¿Podemos saber qué \emph{cree} una persona mirando sus elecciones?
+    No podemos mirar dentro de la cabeza de nadie, pero sí podemos ver qué elige una persona. ¿Podemos saber qué \emph{cree} mirando solamente sus elecciones?
   \end{block}
   \vskip 3mm
   Frank Ramsey, en 1926, y L.~J.~Savage, en 1954, respondieron que sí. Buena parte de la teoría de la decisión parte de ahí, y Davidson se apoyó en esa tradición para pensar cómo interpretamos a otros.
@@ -617,56 +641,70 @@ consensus --quiet --max-rounds 2 \
   Si eligen A, parece que la lluvia les resulta \textbf{más probable} que la no lluvia. El premio es el mismo, así que la diferencia tiene que estar en lo que creen.
   \vskip 3mm
   Por lo tanto, una elección parece mostrar una creencia.
-  \vskip 4mm
-  {\small Guarden este detalle: dimos por hecho que un café les importa lo mismo llueva o no. Volveremos a él.}
 \end{frame}
 
 \begin{frame}{La receta completa: creencias y deseos}
   ¿Y \emph{cuánto} más probable? La receta clásica usa dos ingredientes:
   \begin{itemize}
-    \item cuánto creen que pasará cada cosa (una \textbf{probabilidad}),
+    \item con cuánta confianza creen que pasará cada cosa (una \textbf{probabilidad}),
     \item cuánto les importa cada premio (unos \textbf{puntos}).
   \end{itemize}
   \vskip 2mm
-  Para saber cuánto vale una apuesta se multiplica cada probabilidad por los puntos de lo que se gana en ese caso, y se suma.
+  Para saber cuánto vale una apuesta, se multiplica cada probabilidad por los puntos de lo que se gana en ese caso, y se suma.
   \vskip 2mm
   \begin{block}{Por ejemplo}
     Creen que llueve con 60\,\%. Un café les vale 1 punto y un libro, 2. Entonces «café si llueve, libro si no» vale $0.6\times1 + 0.4\times2 = 1.4$.
   \end{block}
   \vskip 2mm
-  La teoría dice que una persona razonable elige como si hiciera esta cuenta. Si es así, podemos ir al revés: de sus elecciones a sus números.
+  La teoría dice que una persona razonable elige como si hiciera este cálculo. Si es así, podemos ir al revés: de lo que elige a lo que cree.
 \end{frame}
 
 \begin{frame}{Les presento a Rosa}
-  Rosa también apuesta sobre la lluvia de mañana. Hay cinco premios, y para ella cada uno es mejor que el anterior:
-  \vskip 3mm
-  \begin{center}
-  \begin{tikzpicture}[
-      p/.style={draw=tinta,rounded corners=2pt,minimum height=10mm,minimum width=20mm,align=center,font=\small},
-      f/.style={-{Stealth},thick,draw=carmin}]
-    \node[p] (a) {nada};
-    \node[p,right=6mm of a] (b) {un café};
-    \node[p,right=6mm of b] (c) {un libro};
-    \node[p,right=6mm of c] (d) {una laptop};
-    \node[p,right=6mm of d] (e) {una beca};
-    \draw[f] (a)--(b); \draw[f] (b)--(c); \draw[f] (c)--(d); \draw[f] (d)--(e);
-  \end{tikzpicture}
-  \end{center}
-  \vskip 3mm
-  Una apuesta dice dos cosas: qué recibe Rosa si llueve y qué recibe si no llueve.
-  \vskip 3mm
-  Vamos a mirar solo \textbf{cuatro} elecciones suyas. Dos son con premios pequeños y dos con premios grandes.
-  \vskip 3mm
-  Para hacer cuentas, démosle puntos parejos a los premios:
-  \begin{center}nada 0, \quad café 1, \quad libro 2, \quad laptop 3, \quad beca 4.\end{center}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.56\textwidth}
+    Rosa participa en un concurso de televisión, de esos como «¿Quién quiere ser millonario?», donde cada nivel que se alcanza da un premio mejor.
+    \vskip 4mm
+    Llegó a la ronda final. Hay \textbf{cinco niveles de premio}, y para ella cada uno es mejor que el anterior.
+    \column{0.38\textwidth}
+    \centering\scalebox{1.25}{\niveles{0}{0}{0}}
+  \end{columns}
 \end{frame}
 
-\begin{frame}{Primero, premios pequeños}
+\begin{frame}{La ronda final: dos tarjetas}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.4\textwidth}
+    En esta ronda el conductor ya no hace preguntas. Le muestra a Rosa \textbf{dos tarjetas}, y ella se queda con una.
+    \vskip 4mm
+    Cada tarjeta es una apuesta sobre la lluvia: dice a qué nivel llega Rosa si mañana llueve en Cusco, y a cuál si no llueve. Mañana se sabrá qué pasó y se llevará ese premio.
+    \column{0.56\textwidth}
+    \centering
+    \begin{tikzpicture}[tarj/.style={draw=tinta,rounded corners=3pt,fill=niebla,minimum width=33mm,inner sep=3mm,align=left,font=\small}]
+      \node[tarj,draw=carmin,line width=1.5pt] (a) {\textbf{Tarjeta A}\\[1mm] si llueve: \textbf{nada}\\ si no llueve: \textbf{un libro}};
+      \node[tarj,right=6mm of a] (b) {\textbf{Tarjeta B}\\[1mm] si llueve: \textbf{un café}\\ si no llueve: \textbf{nada}};
+      \node[below=2mm of a,font=\scriptsize,text=carmin] {la que elige Rosa};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Cuatro elecciones y unos puntos}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.52\textwidth}
+    Vamos a mirar solo \textbf{cuatro} elecciones de Rosa. Dos son entre niveles bajos y dos, entre niveles altos.
+    \vskip 4mm
+    Para hacer cálculos, démosle puntos parejos a los niveles, de 0 a 4.
+    \vskip 4mm
+    {\small Es solo un recurso para esta primera mirada. Después veremos qué pasa sin suponerlo.}
+    \column{0.42\textwidth}
+    \centering\scalebox{1.15}{\niveles{0}{0}{1}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Primero, niveles bajos}
   \begin{center}
   \small
   \begin{tabular}{@{}llccr@{}}
     \toprule
-    & & Si llueve & Si no llueve & Cuenta con 60\,\% de lluvia\\
+    & & Si llueve & Si no llueve & Valor con 60\,\% de lluvia\\
     \midrule
     Elección 1 & \alert{\textbf{A, la elegida}} & nada & libro & $0.6\times0+0.4\times2=\mathbf{0.8}$\\
     & B & café & nada & $0.6\times1+0.4\times0=0.6$\\
@@ -677,17 +715,17 @@ consensus --quiet --max-rounds 2 \
   \end{tabular}
   \end{center}
   \vskip 5mm
-  ¿Hay algo raro aquí? No. En las dos, Rosa se queda con la apuesta que vale más.
+  ¿Hay algo raro aquí? No. En las dos, Rosa se queda con la tarjeta que vale más.
   \vskip 3mm
   Hace exactamente lo que haría alguien que cree que llueve con \textbf{60\,\%}.
 \end{frame}
 
-\begin{frame}{Después, premios grandes}
+\begin{frame}{Después, niveles altos}
   \begin{center}
   \small
   \begin{tabular}{@{}llccr@{}}
     \toprule
-    & & Si llueve & Si no llueve & Cuenta con 75\,\% de lluvia\\
+    & & Si llueve & Si no llueve & Valor con 75\,\% de lluvia\\
     \midrule
     Elección 3 & \alert{\textbf{A, la elegida}} & laptop & libro & $0.75\times3+0.25\times2=\mathbf{2.75}$\\
     & B & libro & beca & $0.75\times2+0.25\times4=2.5$\\
@@ -701,59 +739,75 @@ consensus --quiet --max-rounds 2 \
   Otra vez, todo normal. Hace lo que haría alguien que cree que llueve con \textbf{75\,\%}.
   \vskip 3mm
   \begin{block}{Y aquí empieza el problema}
-    Es la misma lluvia, la de mañana. ¿Rosa le da 60\,\% o 75\,\%?
+    Es la misma lluvia, la de mañana. ¿Con cuánta confianza cree Rosa que lloverá: 60\,\% o 75\,\%?
   \end{block}
 \end{frame}
 
-\begin{frame}{¿Y con otros puntos? Las elecciones 1 y 2}
-  Quizá otros puntos permitan usar un solo número. Veamos qué pasa \textbf{sin suponer cuántos puntos vale cada premio}.
+\begin{frame}{¿Y con otros puntos? Primero, saltos y tramos}
+  Quizá otros puntos permitan usar una sola probabilidad. Veamos qué pasa \textbf{sin suponer cuántos puntos vale cada nivel}.
   \vskip 3mm
   \begin{columns}[c,onlytextwidth]
-    \column{0.27\textwidth}
-    \centering\escalera{nada}{café}{libro}
-    \column{0.7\textwidth}
+    \column{0.36\textwidth}
+    \centering\niveles{1}{3}{0}
+    \column{0.6\textwidth}
+    Para eso solo necesitamos dos palabras:
+    \vskip 2mm
+    \begin{itemize}
+      \item Un \textbf{salto} es el paso de un nivel al siguiente.
+      \item Un \textbf{tramo} es una serie de saltos seguidos.
+    \end{itemize}
+    \vskip 2mm
+    No decimos cuánto vale cada salto. Solo que subir un nivel es mejor que quedarse donde se estaba.
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Las elecciones 1 y 2: riesgo de bajar de nivel}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.36\textwidth}
+    \centering\niveles{1}{3}{0}
+    \column{0.6\textwidth}
     \small
-    Tomar A en lugar de B es aceptar un trato:
+    Elegir A en lugar de B es aceptar este riesgo:
     \vskip 2mm
     \begin{tabular}{@{}lll@{}}
       \toprule
-      & si no llueve, gana & si llueve, pierde\\
+      A frente a B & si no llueve, sube & si llueve, baja\\
       \midrule
-      Elección 1 & la escalera entera & el escalón 1\\
-      Elección 2 & la escalera entera & el escalón 2\\
+      Elección 1 & todo el tramo & el primer salto\\
+      Elección 2 & todo el tramo & el segundo salto\\
       \midrule
-      \textbf{Juntas} & \textbf{dos escaleras} & \textbf{una escalera}\\
+      \textbf{Juntas} & \textbf{dos tramos} & \textbf{un tramo}\\
       \bottomrule
     \end{tabular}
     \vskip 3mm
-    Rosa acepta arriesgar una escalera para ganar dos. Eso solo conviene si la lluvia es \textbf{menos del doble} de probable que la no lluvia.
+    Rosa acepta arriesgar un tramo para ganar dos. Eso solo conviene si la lluvia es \textbf{menos del doble} de probable que la no lluvia.
     \vskip 2mm
     Es decir: la probabilidad de lluvia es \alert{menor que $2/3$}.
   \end{columns}
 \end{frame}
 
 \begin{frame}{Las elecciones 3 y 4}
-  Ahora la escalera va del libro a la beca. Hagamos lo mismo.
+  Ahora el tramo va del libro a la beca. Hagamos lo mismo.
   \vskip 3mm
   \begin{columns}[c,onlytextwidth]
-    \column{0.27\textwidth}
-    \centering\escalera{libro}{laptop}{beca}
-    \column{0.7\textwidth}
+    \column{0.36\textwidth}
+    \centering\niveles{3}{5}{0}
+    \column{0.6\textwidth}
     \small
-    Tomar A en lugar de B es, esta vez:
+    Elegir A en lugar de B es, esta vez:
     \vskip 2mm
     \begin{tabular}{@{}lll@{}}
       \toprule
-      & si llueve, gana & si no llueve, pierde\\
+      A frente a B & si llueve, sube & si no llueve, baja\\
       \midrule
-      Elección 3 & el escalón 1 & la escalera entera\\
-      Elección 4 & el escalón 2 & la escalera entera\\
+      Elección 3 & el primer salto & todo el tramo\\
+      Elección 4 & el segundo salto & todo el tramo\\
       \midrule
-      \textbf{Juntas} & \textbf{una escalera} & \textbf{dos escaleras}\\
+      \textbf{Juntas} & \textbf{un tramo} & \textbf{dos tramos}\\
       \bottomrule
     \end{tabular}
     \vskip 3mm
-    Rosa arriesga dos escaleras para ganar una. Eso solo conviene si la lluvia es \textbf{más del doble} de probable que la no lluvia.
+    Rosa acepta arriesgar dos tramos para ganar uno. Eso solo conviene si la lluvia es \textbf{más del doble} de probable que la no lluvia.
     \vskip 2mm
     Es decir: la probabilidad de lluvia es \alert{mayor que $2/3$}.
   \end{columns}
@@ -776,34 +830,34 @@ consensus --quiet --max-rounds 2 \
   \end{tikzpicture}
   \end{center}
   \vskip 5mm
-  Ningún número está a los dos lados a la vez.
+  Ninguna probabilidad está a los dos lados a la vez.
   \vskip 3mm
-  Por lo tanto, \alert{ninguna probabilidad} explica las cuatro elecciones de Rosa, demos a los premios los puntos que les demos.
+  Por lo tanto, \alert{ninguna probabilidad} explica las cuatro elecciones de Rosa, sin importar los puntos que demos a los niveles.
 \end{frame}
 
 \begin{frame}{¿No será que Rosa es irracional?}
   Es lo primero que uno piensa. Pero ella cumple reglas que solemos pedir a quien elige bien:
   \vskip 2mm
   \begin{enumerate}
-    \item \textbf{No da vueltas en círculo.} Si prefiere X a Y, e Y a Z, prefiere X a Z.
-    \item \textbf{No desperdicia.} Nunca prefiere una apuesta que le da menos pase lo que pase.
-    \item \textbf{Ignora lo que no cambia.} Si dos apuestas le dan lo mismo cuando llueve, decide mirando solo qué pasa cuando no llueve. Y al revés.
-    \item \textbf{No vacila sobre la lluvia.} Con dos premios cualesquiera, siempre prefiere que el mejor le toque si llueve.
+    \item \textbf{Sus preferencias no forman círculos.} Si prefiere X a Y, e Y a Z, prefiere X a Z.
+    \item \textbf{No desperdicia.} Nunca prefiere una tarjeta que le da menos, pase lo que pase.
+    \item \textbf{Ignora lo que no cambia.} Si dos tarjetas le dan lo mismo cuando llueve, decide mirando solo qué pasa cuando no llueve. Y al revés.
+    \item \textbf{No cambia de idea sobre la lluvia.} Con cualquier par de premios, siempre prefiere que el mejor le toque si llueve.
   \end{enumerate}
   \vskip 3mm
-  Y las cumple en las 25 apuestas posibles, sin una sola excepción.
-  \fuente{En la teoría de Savage, estas ideas corresponden a sus primeros postulados. Las cuentas están al final y en el material.}
+  Y las cumple con las 25 tarjetas posibles (cinco niveles si llueve, por cinco si no), sin una sola excepción.
+  \fuente{En la teoría de Savage, estas ideas corresponden a sus primeros postulados. Los cálculos están al final y en el material.}
 \end{frame}
 
 \begin{frame}{Tres salidas, y ninguna es gratis}
   \begin{block}{1. «Rosa es irracional».}
-    Entonces hay que decir qué regla rompe. No es ninguna de esas cuatro, así que hay que proponer otra y mostrar que la razón la exige.
+    Entonces hay que decir qué regla rompe. No es ninguna de esas cuatro, así que hay que proponer otra y mostrar que la racionalidad la exige.
   \end{block}
-  \begin{block}{2. «Es razonable, pero no tiene un número».}
-    Considera más probable que llueva, y no hay un \emph{cuánto}. Entonces elegir bien no garantiza tener grados de creencia medibles.
+  \begin{block}{2. «Es racional, pero ninguna probabilidad la representa».}
+    Rosa ve más probable que llueva, pero no hay una probabilidad que diga cuánto más. Entonces la elección racional no garantiza tener grados de creencia medibles.
   \end{block}
-  \begin{block}{3. «Tiene un número, pero con lluvia los premios le importan distinto».}
-    Entonces cualquier número sirve, 10\,\% o 90\,\%, si ajustamos los puntos. Sus elecciones ya no dicen cuál es el suyo.
+  \begin{block}{3. «Sí tiene una probabilidad, pero con lluvia los premios le importan distinto».}
+    Entonces sirve cualquier cifra, 10\,\% o 90\,\%, si ajustamos los puntos. Sus elecciones ya no dicen cuál es la suya.
   \end{block}
   \begin{center}Hay más salidas. \alert{¿Con cuál se quedan?}\end{center}
 \end{frame}
@@ -812,12 +866,12 @@ consensus --quiet --max-rounds 2 \
   La idea que quiero que se lleven es la siguiente.
   \vskip 3mm
   \begin{beamercolorbox}[wd=\textwidth,sep=3mm]{block body}
-    \large Para leer lo que alguien cree en lo que hace no basta con que elija de manera coherente. Quien interpreta tiene que añadir supuestos que la conducta no le entrega.
+    \large Para leer lo que alguien cree a partir de sus decisiones no basta con que elija de manera coherente. Quien interpreta tiene que añadir supuestos que la conducta no le entrega.
   \end{beamercolorbox}
   \vskip 3mm
-  Noten que Savage sí obtiene un único número. Lo consigue porque supone, además, que siempre se pueden ofrecer apuestas más finas: por ejemplo, agregando tantos lanzamientos de moneda como haga falta.
+  Noten que Savage sí obtiene una sola probabilidad. Lo consigue porque supone, además, que siempre se pueden ofrecer apuestas más finas: por ejemplo, agregando tantos lanzamientos de moneda como haga falta.
   \vskip 3mm
-  Ese supuesto no es una regla de buen razonamiento. Pide, sobre todo, que haya muchísimas apuestas disponibles.
+  Ese supuesto no es una regla de racionalidad. Pide, sobre todo, que haya muchísimas apuestas disponibles.
   \vskip 3mm
   Lo que investigo es \textbf{cuánto trabajo hacen supuestos como ese}.
 \end{frame}
@@ -829,7 +883,7 @@ consensus --quiet --max-rounds 2 \
     \item[Epistemología] Se ha argumentado que las creencias racionales siguen las leyes de la probabilidad porque la elección racional lo exige. Rosa obliga a mirar qué más supone ese argumento.
   \end{description}
   \vskip 4mm
-  Como ven, la pregunta empieza con una cuenta y termina siendo sobre cómo entendemos a otras personas.
+  Como ven, la pregunta empieza con apuestas y termina siendo sobre cómo entendemos a otras personas.
   \fuente{Para seguir leyendo: \textcite{zynda2000} y \textcite{meachamweisberg2011}.}
 \end{frame}
 
@@ -838,8 +892,8 @@ consensus --quiet --max-rounds 2 \
   \vskip 3mm
   \begin{itemize}
     \item \textbf{La pregunta:} si a las reglas usuales les añadimos una condición más, inspirada en Ramsey, ¿ya basta para leer la probabilidad?
-    \item \textbf{La respuesta:} el debate llegó a Rosa. Cumple las reglas, cumple también la condición añadida, y sigue sin haber número.
-    \item \textbf{La revisión:} las cuentas se pueden repetir con un programa que está en el material.
+    \item \textbf{La respuesta:} el debate llegó a Rosa. Cumple las reglas, cumple también la condición añadida, y aun así ninguna probabilidad la representa.
+    \item \textbf{La revisión:} los cálculos se pueden repetir con un programa que está en el material.
   \end{itemize}
   \vskip 3mm
   \begin{alertblock}{Lo que \emph{no} muestra}
@@ -851,7 +905,7 @@ consensus --quiet --max-rounds 2 \
 % 6. LECCIONES Y DEEP DRAFTER
 % ===============================================================
 \begin{frame}{Nuestro historial: 32 debates}
-  Antes de los consejos, los números, sin maquillaje.
+  Antes de los consejos, las cifras, sin maquillaje.
   \begin{center}
   \begin{tabular}{@{}lr@{}}
     \toprule
@@ -873,20 +927,20 @@ consensus --quiet --max-rounds 2 \
 \begin{frame}{Lo que aprendimos I: la máquina}
   Nos equivocamos bastante para que a ustedes les pase menos.
   \begin{itemize}
-    \item \textbf{«Sin consenso» podía ser plomería.} Un participante pensaba sin escribir reportes y vencía el plazo. (Hoy el plazo por defecto es de 30 minutos.)
+    \item \textbf{«Sin consenso» podía esconder una falla técnica.} Un participante pensaba sin escribir reportes y vencía el plazo. (Hoy el plazo por defecto es de 30 minutos.)
     \item \textbf{Creer a los archivos, no al relato.} Tres veces seguidas un participante dijo haber publicado un reporte que no publicó.
     \item \textbf{Los modelos no llevan bien la hora.} Uno estimó dos horas y media en un debate que duró media.
-    \item \textbf{Tener sesión no es tener cuota.}
-    \item \textbf{No relanzar a ciegas.} Primero leer el diario del debate.
+    \item \textbf{Tener la sesión iniciada no es tener uso disponible.}
+    \item \textbf{No relanzar a ciegas.} Primero leer el registro del debate.
     \item \textbf{Los participantes leen archivos.} Separar lo que no deben ver.
-    \item \textbf{La memoria la ponemos nosotros:} estado del proyecto, nota de relevo, registro de afirmaciones, siguiente pregunta.
+    \item \textbf{La memoria la ponemos nosotros:} estado del proyecto, nota de traspaso, registro de afirmaciones, siguiente pregunta.
   \end{itemize}
 \end{frame}
 
 \begin{frame}{Lo que aprendimos II: la filosofía}
   \begin{itemize}
     \item \textbf{Consenso no es verdad.} Una síntesis llegó a afirmar más de lo demostrado.
-    \item \textbf{Los contraejemplos son oro.} Una afirmación de un borrador mío era falsa tal como estaba escrita. El debate halló un caso pequeño que lo mostraba, y la versión correcta, más modesta.
+    \item \textbf{Los contraejemplos son oro.} Una afirmación de un borrador mío era falsa tal como estaba escrita. El debate encontró un caso pequeño que lo mostraba, y la versión correcta, más modesta.
     \item \textbf{La novedad se comprueba afuera.} Algo que creíamos nuestro ya estaba anticipado.
     \item \textbf{Preguntas acotadas.} Una cosa por debate.
     \item \textbf{Quien revisa no debería ser de la familia.} Coordinó ChatGPT y luego Claude, cada uno pariente de un participante: falta la mirada independiente.
@@ -905,7 +959,7 @@ consensus --quiet --max-rounds 2 \
     \node[caja] (a) {Resumen de\\una página};
     \node[caja,right=5mm of a] (b) {Esquemas\\por capas};
     \node[caja,right=5mm of b] (c) {Borrador\\y su voz};
-    \node[caja,right=5mm of c] (d) {Árbitros\\a ciegas};
+    \node[caja,right=5mm of c] (d) {Revisores\\a ciegas};
     \node[caja,right=5mm of d] (e) {Auditoría\\de citas};
     \draw[f] (a)--(b); \draw[f] (b)--(c); \draw[f] (c)--(d); \draw[f] (d)--(e);
   \end{tikzpicture}
@@ -921,7 +975,7 @@ consensus --quiet --max-rounds 2 \
 \begin{frame}{Deep Drafter II: antes de entusiasmarse}
   \begin{itemize}
     \item Goldstein señala fallas de lo que escribe la IA: estructura débil en textos largos, repeticiones, describir un argumento en vez de darlo, jerga.
-    \item Cuenta que normalmente reescribe desde cero el borrador que le entrega la herramienta.
+    \item Dice que normalmente reescribe desde cero el borrador que le entrega la herramienta.
     \item Su experimento abrió un \href{https://dailynous.com/2026/08/13/philosophy-journal-publishes-largely-ai-authored-article-on-purpose-guest-post/}{debate intenso en \emph{Daily Nous}}.
     \item Preguntas que quedan: calidad, volumen de envíos, aprendizaje, desigualdad de acceso.
   \end{itemize}
@@ -961,7 +1015,7 @@ consensus --quiet --max-rounds 2 \
     No acepta textos escritos sustancialmente por IA. Permite usarla en la investigación, pide describir cómo, y anuncia que usará detectores.
   \end{block}
   \begin{block}{\emph{Nature}, según el riesgo del uso}
-    Pulir el idioma está permitido. Redactar o sintetizar en extenso se declara y se verifica. Inventar evidencia, poner a la IA de autora o encargarle un arbitraje está prohibido.
+    Pulir el idioma está permitido. Redactar o sintetizar en extenso se declara y se verifica. Inventar evidencia, poner a la IA de autora o encargarle la revisión de un artículo está prohibido.
   \end{block}
   \vskip 2mm
   \begin{center}\large Lean la política \alert{antes de empezar}, no antes de enviar.\end{center}
@@ -1036,12 +1090,12 @@ consensus --quiet --max-rounds 2 \
 \end{frame}
 
 % ===============================================================
-% RESPALDO (por si alguien quiere ver las cuentas)
+% RESPALDO (por si alguien quiere ver los cálculos)
 % ===============================================================
 \appendix
 
 \begin{frame}{Respaldo: todos los puntos de Rosa}
-  Para ordenar las 25 apuestas, Rosa suma dos números: uno por el premio que da con lluvia y otro por el que da sin lluvia.
+  Para ordenar las 25 tarjetas, Rosa suma dos puntajes: uno por el premio que da con lluvia y otro por el que da sin lluvia.
   \vskip 3mm
   \begin{center}
   \begin{tabular}{@{}lccccc@{}}

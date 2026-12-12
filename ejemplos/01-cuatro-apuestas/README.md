@@ -1,24 +1,32 @@
-# Ejemplo 01: cuatro apuestas que ninguna probabilidad explica
+# Ejemplo 01: las cuatro elecciones de Rosa
 
 ¡Bienvenido! Es el ejemplo formal que mostramos en el taller, para que se vea el nivel de detalle que puede alcanzar un debate. Vamos despacio. No hace falta saber teoría de la decisión: basta con sumar y comparar.
 
 ## La pregunta de fondo
 
-No podemos mirar dentro de la cabeza de nadie, pero sí podemos ver qué elige. ¿Podemos saber qué **cree** una persona mirando sus elecciones?
+No podemos mirar dentro de la cabeza de nadie, pero sí podemos ver qué elige una persona. ¿Podemos saber qué **cree** mirando solamente sus elecciones?
 
 Supongamos que te ofrezco un café y puedes elegir cómo ganarlo: «si mañana llueve» o «si no llueve». Si eliges lo primero, parece que la lluvia te resulta más probable.
 
-Frank Ramsey y L. J. Savage convirtieron esa idea en una receta. Hay dos ingredientes: cuán probable te parece cada caso (una **probabilidad**) y cuánto te importa cada premio (unos **puntos**). Una apuesta vale la suma de cada probabilidad multiplicada por los puntos de lo que ganas en ese caso. La teoría dice que una persona razonable elige como si hiciera esa cuenta. Si es así, se puede ir al revés: de sus elecciones a sus números.
+Frank Ramsey y L. J. Savage convirtieron esa idea en una receta. Hay dos ingredientes: con cuánta confianza crees que pasará cada cosa (una **probabilidad**) y cuánto te importa cada premio (unos **puntos**). Una apuesta vale la suma de cada probabilidad multiplicada por los puntos de lo que ganas en ese caso. La teoría dice que una persona razonable elige como si hiciera ese cálculo. Si es así, se puede ir al revés: de lo que elige a lo que cree.
 
-## El juego
+## El concurso
 
-Mañana llueve o no llueve. Hay cinco premios, y para Rosa (nombre ficticio) cada uno es mejor que el anterior:
+Rosa (nombre ficticio) participa en un concurso de televisión, de esos como «¿Quién quiere ser millonario?», donde cada nivel que se alcanza da un premio mejor. Llegó a la ronda final. Hay **cinco niveles de premio**, y para ella cada uno es mejor que el anterior:
 
-> 1. nada → 2. un café → 3. un libro → 4. una laptop → 5. una beca
+```
+   una beca      <- nivel más alto
+   una laptop
+   un libro
+   un café
+   nada          <- nivel más bajo
+```
 
-Una apuesta dice qué recibe Rosa en cada caso. Escribimos primero lo que gana **si llueve** y después lo que gana **si no llueve**. Estas son cuatro elecciones suyas:
+En la ronda final el conductor ya no hace preguntas. Le muestra a Rosa **dos tarjetas**, y ella se queda con una. Cada tarjeta es una apuesta sobre la lluvia: dice a qué nivel llega Rosa si mañana llueve en Cusco, y a cuál si no llueve. Mañana se sabrá qué pasó y ella se llevará ese premio.
 
-| | Prefiere | antes que |
+Escribimos primero lo que gana **si llueve** y después lo que gana **si no llueve**. Estas son cuatro elecciones suyas:
+
+| | Se queda con la tarjeta | y deja la tarjeta |
 |---|---|---|
 | 1 | (nada, libro) | (café, nada) |
 | 2 | (café, libro) | (libro, nada) |
@@ -27,54 +35,59 @@ Una apuesta dice qué recibe Rosa en cada caso. Escribimos primero lo que gana *
 
 ## Cada mitad es normal
 
-Demos puntos parejos a los premios: nada 0, café 1, libro 2, laptop 3, beca 4.
+Para hacer cálculos, demos puntos parejos a los niveles: nada 0, café 1, libro 2, laptop 3, beca 4. (Es solo un recurso para esta primera mirada. Más abajo veremos qué pasa sin suponerlo.)
 
-Con premios pequeños, Rosa hace lo que haría alguien que cree que llueve con **60 %**:
+Con niveles bajos, Rosa hace lo que haría alguien que cree que llueve con **60 %**:
 
 | Elección | La que prefiere | La otra |
 |---|---|---|
 | 1 | 0.6 × 0 + 0.4 × 2 = **0.8** | 0.6 × 1 + 0.4 × 0 = 0.6 |
 | 2 | 0.6 × 1 + 0.4 × 2 = **1.4** | 0.6 × 2 + 0.4 × 0 = 1.2 |
 
-Con premios grandes, hace lo que haría alguien que cree que llueve con **75 %**:
+Con niveles altos, hace lo que haría alguien que cree que llueve con **75 %**:
 
 | Elección | La que prefiere | La otra |
 |---|---|---|
 | 3 | 0.75 × 3 + 0.25 × 2 = **2.75** | 0.75 × 2 + 0.25 × 4 = 2.5 |
 | 4 | 0.75 × 4 + 0.25 × 2 = **3.5** | 0.75 × 3 + 0.25 × 4 = 3.25 |
 
-Pero es la misma lluvia, la de mañana. ¿60 % o 75 %?
+Pero es la misma lluvia, la de mañana. ¿Con cuánta confianza cree Rosa que lloverá: 60 % o 75 %?
 
-## Ningún número sirve para las cuatro
+## Ninguna probabilidad sirve para las cuatro
 
-Quizá otros puntos permitan usar un solo número. Veamos qué pasa **sin suponer cuántos puntos vale cada premio**. Basta con pensar los premios como una escalera.
+Quizá otros puntos permitan usar una sola probabilidad. Veamos qué pasa **sin suponer cuántos puntos vale cada nivel**. Para eso solo necesitamos dos palabras:
 
-**Elecciones 1 y 2.** La escalera va de «nada» a «libro» y tiene dos escalones: de nada a café, y de café a libro. Al preferir lo que prefiere, Rosa acepta este trato:
+- Un **salto** es el paso de un nivel al siguiente.
+- Un **tramo** es una serie de saltos seguidos.
 
-| | si no llueve, gana | si llueve, pierde |
+No decimos cuánto vale cada salto. Solo que subir un nivel es mejor que quedarse donde se estaba.
+
+**Elecciones 1 y 2.** El tramo va de «nada» a «libro» y tiene dos saltos: de nada a café, y de café a libro. Elegir A en lugar de B es aceptar este riesgo (A frente a B):
+
+| | si no llueve, sube | si llueve, baja |
 |---|---|---|
-| Elección 1 | la escalera entera | el escalón 1 |
-| Elección 2 | la escalera entera | el escalón 2 |
-| **Juntas** | **dos escaleras** | **una escalera** |
+| Elección 1 | todo el tramo | el primer salto |
+| Elección 2 | todo el tramo | el segundo salto |
+| **Juntas** | **dos tramos** | **un tramo** |
 
-Arriesga una escalera para ganar dos. Eso solo conviene si la lluvia es **menos del doble** de probable que la no lluvia. Es decir, la probabilidad de lluvia es **menor que 2/3**.
+Rosa acepta arriesgar un tramo para ganar dos. Eso solo conviene si la lluvia es **menos del doble** de probable que la no lluvia. Es decir, la probabilidad de lluvia es **menor que 2/3**.
 
-**Elecciones 3 y 4.** Ahora la escalera va de «libro» a «beca».
+**Elecciones 3 y 4.** Ahora el tramo va de «libro» a «beca», otra vez con dos saltos.
 
-| | si llueve, gana | si no llueve, pierde |
+| | si llueve, sube | si no llueve, baja |
 |---|---|---|
-| Elección 3 | el escalón 1 | la escalera entera |
-| Elección 4 | el escalón 2 | la escalera entera |
-| **Juntas** | **una escalera** | **dos escaleras** |
+| Elección 3 | el primer salto | todo el tramo |
+| Elección 4 | el segundo salto | todo el tramo |
+| **Juntas** | **un tramo** | **dos tramos** |
 
-Arriesga dos escaleras para ganar una. Eso solo conviene si la lluvia es **más del doble** de probable que la no lluvia: la probabilidad es **mayor que 2/3**.
+Rosa acepta arriesgar dos tramos para ganar uno. Eso solo conviene si la lluvia es **más del doble** de probable que la no lluvia: la probabilidad es **mayor que 2/3**.
 
-Ningún número está a los dos lados. Por lo tanto, ninguna probabilidad explica las cuatro elecciones, demos a los premios los puntos que les demos.
+Ninguna probabilidad está a los dos lados a la vez. Por lo tanto, ninguna probabilidad explica las cuatro elecciones, sin importar los puntos que demos a los niveles.
 
 <details>
 <summary>La misma prueba con letras</summary>
 
-Sea *p* la probabilidad de lluvia, *q* = 1 − *p*, y u1, ..., u5 los puntos de los cinco premios.
+Sea *p* la probabilidad de lluvia, *q* = 1 − *p*, y u1, ..., u5 los puntos de los cinco niveles.
 
 - De la elección 1: *q*(u3 − u1) > *p*(u2 − u1). De la 2: *q*(u3 − u1) > *p*(u3 − u2). Sumando, 2*q*(u3 − u1) > *p*(u3 − u1), así que 2*q* > *p*, es decir, *p* < 2/3.
 - De la elección 3: *p*(u4 − u3) > *q*(u5 − u3). De la 4: *p*(u5 − u4) > *q*(u5 − u3). Sumando, *p*(u5 − u3) > 2*q*(u5 − u3), así que *p* > 2*q*, es decir, *p* > 2/3.
@@ -85,7 +98,7 @@ Contradicción. ∎
 
 ## ¿No será que Rosa es irracional?
 
-Rosa ordena las 25 apuestas posibles sumando dos números:
+Rosa ordena las 25 tarjetas posibles (cinco niveles si llueve, por cinco si no) sumando dos puntajes:
 
 | Premio | nada | café | libro | laptop | beca |
 |---|---|---|---|---|---|
@@ -95,25 +108,25 @@ Rosa ordena las 25 apuestas posibles sumando dos números:
 Por ejemplo, (nada, libro) vale 0 + 12 = 12 y (café, nada) vale 9 + 0 = 9. Con esto, Rosa:
 
 - tiene un orden completo, sin círculos y sin empates,
-- nunca prefiere una apuesta que le da menos pase lo que pase (dominancia),
-- ignora lo que dos apuestas tienen en común (el principio de la cosa segura),
-- con cualesquiera dos premios, siempre prefiere que el mejor le toque si llueve (el postulado P4 de Savage).
+- nunca prefiere una tarjeta que le da menos, pase lo que pase (dominancia),
+- ignora lo que dos tarjetas tienen en común (el principio de la cosa segura),
+- con cualquier par de premios, siempre prefiere que el mejor le toque si llueve (el postulado P4 de Savage).
 
 De hecho cumple los postulados P1 a P5 de Savage.
 
 ## Tres salidas, y ninguna es gratis
 
-1. **«Rosa es irracional».** Entonces hay que decir qué regla rompe. No es ninguna de las anteriores, así que hay que proponer otra y mostrar que la razón la exige.
-2. **«Es razonable, pero no tiene un número».** Considera más probable que llueva, y no hay un *cuánto*. Entonces elegir bien no garantiza tener grados de creencia medibles.
-3. **«Tiene un número, pero con lluvia los premios le importan distinto».** Entonces cualquier número sirve, 10 % o 90 %, si ajustamos los puntos. Sus elecciones ya no dicen cuál es el suyo.
+1. **«Rosa es irracional».** Entonces hay que decir qué regla rompe. No es ninguna de las anteriores, así que hay que proponer otra y mostrar que la racionalidad la exige.
+2. **«Es racional, pero ninguna probabilidad la representa».** Rosa ve más probable que llueva, pero no hay una probabilidad que diga cuánto más. Entonces la elección racional no garantiza tener grados de creencia medibles.
+3. **«Sí tiene una probabilidad, pero con lluvia los premios le importan distinto».** Entonces sirve cualquier cifra, 10 % o 90 %, si ajustamos los puntos. Sus elecciones ya no dicen cuál es la suya.
 
 Hay más salidas. ¿Con cuál te quedas?
 
 ## La moraleja
 
-Para leer lo que alguien cree en lo que hace no basta con que elija de manera coherente. Quien interpreta tiene que añadir supuestos que la conducta no le entrega.
+Para leer lo que alguien cree a partir de sus decisiones no basta con que elija de manera coherente. Quien interpreta tiene que añadir supuestos que la conducta no le entrega.
 
-Savage sí obtiene un único número, porque supone además que siempre se pueden ofrecer apuestas más finas (por ejemplo, agregando tantos lanzamientos de moneda como haga falta). Ese es su postulado P6. No es tanto una regla de buen razonamiento como una exigencia de que haya muchísimas apuestas disponibles. El ejemplo deja ver cuánto trabajo hacen esos supuestos «estructurales».
+Savage sí obtiene una sola probabilidad, porque supone además que siempre se pueden ofrecer apuestas más finas (por ejemplo, agregando tantos lanzamientos de moneda como haga falta). Ese es su postulado P6. No es tanto una regla de racionalidad como una exigencia de que haya muchísimas apuestas disponibles. El ejemplo deja ver cuánto trabajo hacen esos supuestos «estructurales».
 
 ## Qué muestra y qué no
 

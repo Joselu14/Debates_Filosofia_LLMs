@@ -8,7 +8,7 @@ Nada de esto es para asustarte. Son cinco minutos que te ahorran disgustos.
 - No subas datos personales de otras personas, trabajos de estudiantes ni manuscritos ajenos o bajo revisión sin autorización.
 - Revisa en cada servicio si tus conversaciones se usan para entrenar y ajusta esa opción como prefieras. No es igual una cuenta institucional, cubierta por los acuerdos de tu universidad, que una personal, regida por los términos de la empresa.
 - No conectes al asistente tu correo o carpetas con información delicada.
-- Antes de publicar un debate, léelo entero. Los diarios técnicos pueden revelar rutas y archivos de tu computadora.
+- Antes de publicar un debate, léelo entero. Los registros técnicos pueden revelar rutas y archivos de tu computadora.
 
 ## Seguridad
 
@@ -19,7 +19,7 @@ Nada de esto es para asustarte. Son cinco minutos que te ahorran disgustos.
 ## Costos
 
 - Los debates gastan mucho más que una conversación normal. Empieza con dos rondas.
-- Revisa tu cuota antes de lanzar, y si pagas por uso, pon un límite de gasto.
+- Revisa cuánto uso te queda antes de lanzar, y si pagas por uso, pon un límite de gasto.
 
 ## ¿Cuánto escribe la IA?
 
@@ -42,7 +42,7 @@ Un debate suele estar en el 3. Deep Drafter, en el 5.
 Según el resumen de Nash, con políticas consultadas el 29 de octubre de 2026:
 
 - ***Philosophy & Public Affairs*** no acepta textos escritos sustancialmente por IA, permite usarla en la investigación, pide describir cómo y anuncia que usará detectores.
-- ***Nature*** distingue según el riesgo: pulir el idioma está permitido, redactar o sintetizar en extenso se declara y se verifica, e inventar evidencia, poner a la IA de autora o encargarle un arbitraje está prohibido.
+- ***Nature*** distingue según el riesgo: pulir el idioma está permitido, redactar o sintetizar en extenso se declara y se verifica, e inventar evidencia, poner a la IA de autora o encargarle la revisión de un artículo está prohibido.
 
 Verifica siempre la versión vigente en el sitio de la revista.
 

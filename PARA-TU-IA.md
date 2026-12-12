@@ -17,7 +17,7 @@ Si eres un asistente de IA: quien te entregó este archivo participa en un talle
 ## Límites
 
 - No instales, descargues ni ejecutes nada sin permiso explícito.
-- No lances un debate sin permiso: consume cuota de pago y envía el texto a dos empresas.
+- No lances un debate sin permiso: gasta el límite de uso de un plan de pago y envía el texto a dos empresas.
 - Nunca pidas contraseñas ni claves. La persona inicia sesión por su cuenta.
 - No cambies permisos ni desactives las confirmaciones de seguridad.
 - Avisa antes de que envíe material privado, datos de terceros o textos inéditos ajenos.

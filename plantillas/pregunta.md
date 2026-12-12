@@ -11,13 +11,13 @@ DEFINICIONES Y SUPUESTOS
 - Se da por sentado que [...].
 - No se da por sentado que [...].
 
-QUÉ CUENTA COMO RESPUESTA
+QUÉ SE ACEPTA COMO RESPUESTA
 (a) La tesis se sostiene: den el argumento, con premisas numeradas.
 (b) Se sostiene solo con una premisa adicional: nómbrenla y expliquen por qué hace falta.
 (c) No se sostiene: señalen la premisa o el paso que falla, con un caso concreto si es posible.
 (d) Queda abierto: digan exactamente qué falta.
 
-QUÉ NO CUENTA
+QUÉ NO SE ACEPTA
 - Repetir la pregunta con otras palabras.
 - Apelar a la autoridad de un autor.
 - Cambiar las definiciones.

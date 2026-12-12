@@ -1,6 +1,6 @@
 # Lo mínimo sobre modelos de lenguaje
 
-Si alguna de estas palabras te suena rara, es normal: casi nadie las aprende en un curso de filosofía. Vamos de a pocos.
+Si alguna de estas palabras te suena rara, es normal: casi nadie las aprende en un curso de filosofía. Vamos de a poco.
 
 > La parte sobre contexto, instrucciones, memoria, PREP, evidencia, skills y privacidad resume material de **Jessica A. Nash**, *AI Research Training: Writing, Prompting & Literature*, presentación para el MAD Lab de Duke University (30 de octubre de 2026). Los errores de adaptación son nuestros.
 
@@ -61,7 +61,7 @@ No es una fórmula mágica. Es una lista para no olvidar lo que un colega necesi
 - «Copia el pasaje exacto, con página o enlace.»
 - «Di en qué fecha lo consultaste.»
 
-Y después, **abre la fuente**. Nash cuenta un caso instructivo: pidió una tabla con los límites de palabras de varias revistas usando solo sitios oficiales, y para *Ethics* la respuesta dio el límite de los artículos originales sin mencionar las discusiones. ¿Error de la IA o de la pregunta?
+Y después, **abre la fuente**. Nash relata un caso instructivo: pidió una tabla con los límites de palabras de varias revistas usando solo sitios oficiales, y para *Ethics* la respuesta dio el límite de los artículos originales sin mencionar las discusiones. ¿Error de la IA o de la pregunta?
 
 ## Otras palabras que vas a oír
 
@@ -70,7 +70,7 @@ Y después, **abre la fuente**. Nash cuenta un caso instructivo: pidió una tabl
 | **Skill** | Un paquete de instrucciones, material y a veces programas, para que un agente siga el mismo procedimiento cada vez. Existen para Claude y para Codex. |
 | **Terminal** | Una ventana donde das órdenes escribiéndolas. En Mac se llama Terminal. En Windows usaremos Ubuntu (dentro de WSL). |
 | **Repositorio** | Una carpeta publicada en GitHub, con su historial. Se puede descargar como ZIP sin saber nada de Git. |
-| **Cuota** | Lo que tu plan te permite usar en un periodo. Las respuestas largas y los debates gastan mucho. |
+| **Límite de uso** | Lo que tu plan te permite usar en un periodo. Las respuestas largas y los debates gastan mucho. |
 | **Debate** | Dos modelos se turnan para construir un argumento y buscarle fallas. |
 | **Consenso** | Que los dos terminen aceptando la misma respuesta. No equivale a que sea correcta. |
 

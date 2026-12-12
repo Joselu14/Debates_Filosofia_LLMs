@@ -63,7 +63,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 Para que la última línea quede fija, agrégala al final de `~/.bashrc` (en Mac, `~/.zshrc`).
 
-## Paso 3. Comprobar sin gastar cuota
+## Paso 3. Comprobar sin gastar uso
 
 ```bash
 python3 "$HOME/consensus-skill/scripts/test_consensus.py"   # pruebas sin conexión
@@ -75,7 +75,7 @@ Ninguna de las tres llama a los modelos.
 
 ## Paso 4. Tu primer debate
 
-Revisa antes que te quede cuota: escribe `/usage` dentro de Claude Code y `/status` dentro de Codex.
+Revisa antes cuánto uso te queda: escribe `/usage` dentro de Claude Code y `/status` dentro de Codex.
 
 ```bash
 git clone https://github.com/Joselu14/Debates_Filosofia_LLMs.git ~/debates-ia
@@ -96,7 +96,7 @@ Qué hace cada parte:
 |---|---|
 | `--max-rounds 2` | Como máximo dos rondas. Sin esto son seis. |
 | `--save resultado.md` | El debate y la respuesta acordada. |
-| `--progress progreso.md` | Un diario de lo que va pasando. |
+| `--progress progreso.md` | Un registro de lo que va pasando. |
 | `< pregunta.txt` | La pregunta se lee del archivo. |
 
 Los participantes no pueden usar subagentes salvo que lo pidas con `--subagents`. Nosotros nunca lo pedimos.
@@ -121,7 +121,7 @@ Un debate puede tardar bastante: los nuestros que terminaron duraron de 11 a 65 
 
 ## Modelos y consumo
 
-La versión comprobada usa por defecto `claude-opus-5-5` y `gpt-6.2-sol`, ambos con esfuerzo `xhigh`, que consume mucha cuota. Para practicar puedes bajarlo en una corrida:
+La versión comprobada usa por defecto `claude-opus-5-5` y `gpt-6.2-sol`, ambos con esfuerzo `xhigh`, que gasta mucho del límite de uso. Para practicar puedes bajarlo en una corrida:
 
 ```bash
 CONSENSUS_CLAUDE_EFFORT=high CONSENSUS_CODEX_REASONING_EFFORT=high \
